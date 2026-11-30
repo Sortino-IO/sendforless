@@ -1,7 +1,7 @@
 /**
  * Subscriber-tier quotes for comparison tables.
  * One issue a week. Monthly and annual-effective stay in separate cells.
- * A missing published dollar is "Check current pricing".
+ * A dollar this file does not list is "Check current pricing".
  */
 import {
   BEEHIIV_LITE,
