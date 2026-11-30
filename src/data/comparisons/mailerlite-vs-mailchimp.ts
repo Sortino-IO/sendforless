@@ -17,7 +17,7 @@ export const mailerliteVsMailchimp: CompareDoc = {
   linkA: { href: "https://www.mailerlite.com/pricing", label: "MailerLite pricing" },
   linkB: { href: "https://mailchimp.com/pricing/marketing/", label: "Mailchimp pricing" },
   differencesIntro: [
-    `Both tools send campaigns and run automations. The real difference is what you pay. MailerLite publishes every Comfort and Power tier through 200,000 subscribers in <a href="https://www.mailerlite.com/pricing.md">mailerlite.com/pricing.md</a> (file dated 8 September 2026, checked 25 November 2026). Mailchimp's marketing pricing page does not show a static dollar above 500 contacts. <a href="https://mailchimp.com/landers/pricing/essentials/">Essentials</a> starts at $13 a month and <a href="https://mailchimp.com/landers/pricing/standard/">Standard</a> starts at $20 a month, each for up to 500 contacts.`,
+    `Both tools send campaigns and run automations. The real difference is what you pay. MailerLite publishes every Comfort and Power tier through 200,000 subscribers in <a href="https://www.mailerlite.com/pricing.md">mailerlite.com/pricing.md</a> (file dated 8 September 2026, checked 30 November 2026). Above 500 contacts, Mailchimp's price depends on the contact tier you select on its pricing page. Check current pricing. <a href="https://mailchimp.com/landers/pricing/essentials/">Essentials</a> starts at $13 a month and <a href="https://mailchimp.com/landers/pricing/standard/">Standard</a> starts at $20 a month, each for up to 500 contacts.`,
     `A second difference is who counts. MailerLite bills active subscribers. Unsubscribed and bounced people do not count, but anyone active at any point in the billing cycle still counts until the anniversary, even if you delete them. Mailchimp's help counts subscribed, unsubscribed, and non-subscribed contacts. Archived, cleaned, and deleted contacts do not. A list you never cleaned can cost more on Mailchimp than the active-reader count suggests.`,
   ],
   differences: [
@@ -157,7 +157,7 @@ export const mailerliteVsMailchimp: CompareDoc = {
       "Going over a paid contact limit bills extra instead of hard-stopping the send.",
     ],
     cons: [
-      "Above 500 contacts, check current pricing. There is no published table.",
+      "Above 500 contacts, the price depends on the contact tier you select on Mailchimp's pricing page. Check current pricing.",
       "Unsubscribed and non-subscribed contacts count until you archive them.",
       "Essentials flows stop at 4 steps. Longer automation means Standard.",
       "Free is 500 sends a month and 250 a day, which a weekly letter outgrows quickly.",
@@ -182,11 +182,11 @@ export const mailerliteVsMailchimp: CompareDoc = {
   faqs: [
     {
       q: "Is MailerLite cheaper than Mailchimp?",
-      a: "<p>At 500 subscribers, Comfort is $12 a month and Essentials is $13, so the published starting prices are close. At 1,000, 5,000, 10,000, and 25,000 subscribers, Comfort is $19, $49, $89, and $179 a month. Mailchimp does not publish those tiers as a static table. Check current pricing on mailchimp.com, then compare the quote with Comfort.</p>",
+      a: "<p>At 500 subscribers, Comfort is $12 a month and Essentials is $13, so the published starting prices are close. At 1,000, 5,000, 10,000, and 25,000 subscribers, Comfort is $19, $49, $89, and $179 a month. Above 500 contacts, Mailchimp's price depends on the contact tier you select on its pricing page. Check current pricing on mailchimp.com, then compare the quote with Comfort.</p>",
     },
     {
       q: "How much is MailerLite for 10,000 subscribers?",
-      a: "<p>Comfort is $89 a month, or $80.10 on annual billing. Power is $129 a month, or $116.10 annually. Comfort's email cap at that tier is 100,000. A weekly issue uses about 43,334 of them. Checked 25 November 2026 in MailerLite's pricing file.</p>",
+      a: "<p>Comfort is $89 a month, or $80.10 on annual billing. Power is $129 a month, or $116.10 annually. Comfort's email cap at that tier is 100,000. A weekly issue uses about 43,334 of them. Checked 30 November 2026 in MailerLite's pricing file.</p>",
     },
     {
       q: "Does Mailchimp charge for unsubscribed contacts?",

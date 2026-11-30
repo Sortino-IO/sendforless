@@ -8,8 +8,8 @@ export const AFFILIATE_CODE = "analyst";
 export const SITE_URL = "https://sendforless.com";
 export const SITE_NAME = "sendforless";
 
-export const PRICE_CHECKED_ISO = "2026-11-25";
-export const PRICE_CHECKED_LABEL = "25 November 2026";
+export const PRICE_CHECKED_ISO = "2026-11-30";
+export const PRICE_CHECKED_LABEL = "30 November 2026";
 
 const ISO_MONTHS = [
   "January",
@@ -26,7 +26,7 @@ const ISO_MONTHS = [
   "December",
 ];
 
-/** Format YYYY-MM-DD as "25 November 2026". Falls back to the price-check label. */
+/** Format YYYY-MM-DD as "30 November 2026". Falls back to the price-check label. */
 export function formatIsoDate(value: string | Date): string {
   const raw = value instanceof Date ? value.toISOString() : String(value);
   const iso = raw.slice(0, 10);

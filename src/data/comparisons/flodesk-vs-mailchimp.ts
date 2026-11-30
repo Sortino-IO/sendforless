@@ -48,12 +48,12 @@ export const flodeskVsMailchimp: CompareDoc = {
     },
   ],
   pricingIntro: [
-    `Flodesk's annual price is two months free against monthly, which is how $46 becomes $38 and $99 becomes $79. Pay the yearly total up front. Legacy Lite, Pro, and older unlimited plans are not for sale to new members. If you already have one, Flodesk's help says it keeps its price until you switch, and you cannot return to it after you leave. At 4,000 subscribers, five weekly sends are 4,000 × 5 = 20,000 emails, before welcome emails and tests.`,
+    `Flodesk's annual price is two months free against monthly, which is how $46 becomes $38 and $99 becomes $79. Pay the yearly total up front. Legacy Lite, Pro, older Unlimited, and beta plans are not for sale to new or returning members. If you already have one, Flodesk's help says it keeps its features and its pricing. A tiered legacy plan still moves up or down a tier at the next billing date when the subscriber count crosses a tier limit. You cannot return to a legacy plan after you switch or cancel. At 4,000 subscribers, five weekly sends are 4,000 × 5 = 20,000 emails, before welcome emails and tests.`,
     `Mailchimp Essentials stores up to 50,000 contacts and allows 10 times that limit in sends. Standard stores up to 100,000 and allows 12 times. Premium stores up to 200,000 and allows 15 times, with a base tier that includes 10,000 contacts. Premium's dollar amount is on mailchimp.com. A contact is subscribed, unsubscribed, or non-subscribed. Archive people you no longer mail before you accept a tier.`,
     `The calculator above is these two plans only, at whatever list size you type. The table under it is locked to one issue a week so it still makes sense with JavaScript off. Flodesk does not meter that issue. Mailchimp does, at 10 or 12 times the contact limit depending on the plan.`,
   ],
   featuresIntro: [
-    `Flodesk rows come from flodesk.com/pricing and the unlimited-plans help article edited 19 November 2026. Mailchimp rows come from the pricing-plans help and the Essentials and Standard landers. Checked 25 November 2026.`,
+    `Flodesk rows come from flodesk.com/pricing and the unlimited-plans help article edited 19 November 2026. Mailchimp rows come from the pricing-plans help and the Essentials and Standard landers. Checked 30 November 2026.`,
   ],
   matrix: [
     {
@@ -112,7 +112,7 @@ export const flodeskVsMailchimp: CompareDoc = {
       id: "deliverability",
       title: "Deliverability and sending rules",
       paragraphs: [
-        `Flodesk's pricing page lists a Deliverability Center and a custom domain "to improve email deliverability." That is their description of the feature. Paid plans send unlimited email to unlimited subscribers. There is no contact tier to outgrow and no 10× send cap to do the math on. The trade is the flat $46, which is expensive at 300 people and easier to justify when the list is large and Mailchimp's unpublished tier is higher.`,
+        `Flodesk's pricing page lists a Deliverability Center and a custom domain "to improve email deliverability." That is their description of the feature. Paid plans send unlimited email to unlimited subscribers. There is no contact tier to outgrow and no 10× send cap to do the math on. The trade is the flat $46, which is expensive at 300 people and easier to justify when the list is large and Mailchimp's contact tier is higher. Check current pricing.`,
         `Mailchimp meters sends. Tests count. Free adds a 250-a-day cap. Paid overages bill rather than hard-stop, according to the pricing help. Unsubscribed contacts inflate the tier. Archive them before you compare a Mailchimp quote with $46. A weekly letter to 25,000 people is about 108,334 emails. Standard's send allowance is 12 times the contact limit, so a 25,000-contact limit allows 300,000 sends, which covers that weekly issue. The price of the 25,000 tier is still check current pricing.`,
         `After a move, authenticate the domain on the new platform and send a test.`,
       ],
@@ -175,7 +175,7 @@ export const flodeskVsMailchimp: CompareDoc = {
     },
     {
       q: "What is Flodesk's annual price?",
-      a: "<p>Email is $456 a year, shown as $38 a month. Everything is $948 a year, shown as $79 a month. Monthly billing stays $46 and $99. Checked 25 November 2026.</p>",
+      a: "<p>Email is $456 a year, shown as $38 a month. Everything is $948 a year, shown as $79 a month. Monthly billing stays $46 and $99. Checked 30 November 2026.</p>",
     },
     {
       q: "Do Flodesk templates work in Mailchimp?",

@@ -9,7 +9,7 @@ lede: "For 2026, this Mailchimp review comes down to one question: does the acco
 crumb: "Mailchimp review"
 affiliate: true
 datePublished: 2026-11-25
-dateModified: 2026-11-25
+dateModified: 2026-11-30
 toc:
   - id: who-does-mailchimp-fit
     label: Who it fits
@@ -37,7 +37,7 @@ faqs:
   - q: Is Mailchimp a CRM?
     a: "<p>Mailchimp stores contacts, tags, audiences, and purchase data from a connected store. That is a light customer record, not a sales pipeline with opportunities and stages. If the question is a full CRM, look at a CRM. If the question is a newsletter plus a shop, the contact database is the part people stay for.</p>"
   - q: What are the downsides of Mailchimp for a newsletter?
-    a: "<p>Unsubscribed contacts count until you archive them. Free stops at 250 contacts and 500 sends. Above 500 contacts the price is on Mailchimp's page, not a simple ladder. Journeys do not export with the CSV.</p>"
+    a: "<p>Unsubscribed contacts count until you archive them. Free stops at 250 contacts and 500 sends. Above 500 contacts, the price depends on the contact tier you select on Mailchimp's pricing page. Check current pricing. Journeys do not export with the CSV.</p>"
   - q: Where are the plan prices?
     a: "<p>On <a href=\"/pricing/mailchimp/\">Mailchimp pricing</a>. Essentials starts at $13 a month and Standard at $20, both for up to 500 contacts. Premium starts at $350. Above 500 contacts on Essentials and Standard, check current pricing.</p>"
 ---
@@ -45,7 +45,7 @@ faqs:
 import { mailcheapHref } from "../../lib/site";
 import CostChart from "../../components/CostChart.astro";
 
-Mailchimp is a marketing suite that can send a newsletter. It fits a shop that already lives there. It is an awkward fit for a one-person letter that only needs a send. The limits below are from Mailchimp's help center and marketing pricing page, checked 25 November 2026.
+Mailchimp is a marketing suite that can send a newsletter. It fits a shop that already lives there. It is an awkward fit for a one-person letter that only needs a send. The limits below are from Mailchimp's help center and marketing pricing page, checked 30 November 2026.
 
 ## What is Mailchimp and what is it used for?
 
@@ -55,7 +55,7 @@ Mailchimp's cost is a plan price plus a contact tier. Essentials starts at $13 a
 
 ## What Mailchimp features come with each plan?
 
-Mailchimp features split by plan. The marketing pricing page and About Mailchimp Pricing Plans, both checked 25 November 2026, are the sources.
+Mailchimp features split by plan. The marketing pricing page and About Mailchimp Pricing Plans, both checked 30 November 2026, are the sources.
 
 **Builder and templates.** Free includes a limited template set. Essentials includes all Mailchimp email templates. Standard and Premium can create and send custom-coded templates. Free and Essentials can create a custom-coded template. Sending it requires the higher plan. Scheduling is on the paid plans, not on Free.
 
@@ -79,7 +79,7 @@ Free includes email support for the first 30 days. Essentials and Standard inclu
 
 ## How does Mailchimp say to authenticate a domain?
 
-Mailchimp's help article Set Up Email Domain Authentication (checked 25 November 2026) describes the setup. You verify the sending address first, then authenticate the domain you own. Automatic setup uses Entri to write the DNS records. Manual setup is two CNAME records for DKIM and one TXT record for DMARC. Public addresses such as a free Gmail or Yahoo mailbox cannot be authenticated. Gmail and Yahoo require custom authentication, and they require a published DMARC record if you send more than 5,000 emails to those addresses in 24 hours. Validation can take up to 48 hours. If you later change the CNAME records, Mailchimp says to turn authentication off and set it up again.
+Mailchimp's help article Set Up Email Domain Authentication (checked 30 November 2026) describes the setup. You verify the sending address first, then authenticate the domain you own. Automatic setup uses Entri to write the DNS records. Manual setup is two CNAME records for DKIM and one TXT record for DMARC. Public addresses such as a free Gmail or Yahoo mailbox cannot be authenticated. Gmail and Yahoo require custom authentication, and they require a published DMARC record if you send more than 5,000 emails to those addresses in 24 hours. Validation can take up to 48 hours. If you later change the CNAME records, Mailchimp says to turn authentication off and set it up again.
 
 ## What do public Mailchimp reviews say?
 
@@ -91,7 +91,7 @@ A Mailchimp email campaign is one message to the people you select. The builder 
 
 Seats and audiences follow the same plan split. Free is 1 seat and 1 audience. Essentials is 3 and 3. Standard is 5 and 5. Premium is unlimited audiences and unlimited seats, with Owner, Admin, Author, Manager, and Viewer roles. Essentials seats are Owner and Admin. If a second person only needs to read reports, Standard is the first plan with a Viewer role.
 
-Pay As You Go is the other way to pay. It uses the Essentials feature set and sells email credits instead of a monthly contact tier. The help article describes it for people who send a few times a year. The credit price is on the pricing page. A nonprofit can request 15% off a marketing plan before buying it. The discount is not retroactive. United States groups add an EIN first. That request is a billing form, documented on About the Nonprofit Discount, checked 25 November 2026.
+Pay As You Go is the other way to pay. It uses the Essentials feature set and sells email credits instead of a monthly contact tier. The help article describes it for people who send a few times a year. The credit price is on the pricing page. A nonprofit can request 15% off a marketing plan before buying it. The discount is not retroactive. United States groups add an EIN first. That request is a billing form, documented on About the Nonprofit Discount, checked 30 November 2026.
 
 ## Who does Mailchimp fit?
 
@@ -103,7 +103,7 @@ It fits poorly when you are paying to store people who unsubscribed. Subscribed,
 
 ## Why do people leave Mailchimp?
 
-People leave because the contact total and the list they mail are different numbers. A year of unsubscribes still sits on the bill. They leave because the tier above 500 contacts is a slider, not a page you can compare in a spreadsheet, so the renewal feels opaque next to MailerLite's published ladder or Flodesk's flat $46. They leave because a newsletter does not use the journeys, and a cheaper send or a free broadcast plan does the one job.
+People leave because the contact total and the list they mail are different numbers. A year of unsubscribes still sits on the bill. They leave because the tier above 500 contacts depends on the contact count you select on Mailchimp's pricing page, so the renewal is harder to compare with MailerLite's published ladder or Flodesk's flat $46. They leave because a newsletter does not use the journeys, and a cheaper send or a free broadcast plan does the one job.
 
 They leave a shop less often. Journeys, purchase data, and ad audiences do not come along in the contact CSV. Rebuilding that on a sender with no store takes the most work. If that rebuild is the fear, stay and price the tier you can see in the account. The [Mailchimp alternatives](/alternatives/mailchimp/) page is for the case where the store is not the reason.
 
@@ -118,7 +118,7 @@ A second downside is comparison. At 4,000 contacts, beehiiv Lite is $109, Mailer
 <CostChart
   title="Mailchimp review 2026"
   description="Published monthly prices at 4,000 subscribers and one issue a week. Mailchimp is omitted because above 500 contacts you should check its current pricing."
-  caption="Checked 25 November 2026. Mailchimp's own tier above 500 contacts is on its pricing page."
+  caption="Checked 30 November 2026. Mailchimp's own tier above 500 contacts is on its pricing page."
   rows={[
     { label: "Kit Free", value: 0, note: "Broadcasts" },
     { label: "Substack", value: 0, note: "Platform fee" },
@@ -140,7 +140,7 @@ For a newsletter, Mailchimp works within the caps above. The editor, templates, 
 
 Pros: a free plan you can actually send from, published starting prices of $13 and $20 for 500 contacts, automations, a large template set on paid plans, and a store that can stay connected. The nonprofit discount is 15% after approval, on the help page, and it is not retroactive. Pay As You Go exists for people who mail a few times a year, with the Essentials feature set. The credit price is on Mailchimp's page.
 
-Cons: unsubscribed contacts count, the free send cap is low, prices above 500 contacts are not a public table, and the suite is more product than a letter needs. Journeys do not move when you leave.
+Cons: unsubscribed contacts count, the free send cap is low, prices above 500 contacts depend on the contact tier you select on Mailchimp's pricing page, and the suite is more product than a letter needs. Journeys do not move when you leave.
 
 Mailchimp is worth it for the shop and the journeys, once the tier is a number you have seen. It is worth it under the free caps. It is not worth a guessed "it gets expensive" if you have not archived inactive contacts and read the new tier. It is not worth it for a broadcast-only list under 10,000 subscribers when Kit Free is $0, unless you are about to need sequences. Creator, for those sequences, is $39 a month up to 1,000 subscribers.
 

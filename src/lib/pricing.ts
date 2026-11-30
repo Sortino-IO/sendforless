@@ -1,6 +1,6 @@
 /**
  * Month-to-month USD list prices used by the calculator and articles.
- * Promotions are ignored. Checked 25 November 2026.
+ * Promotions are ignored. Checked 30 November 2026.
  *
  * A dollar amount is included only when it was read from the vendor’s own
  * pricing page, pricing file, or help article on that date. If a list size
@@ -19,7 +19,7 @@
  * - Flodesk Email and Everything: https://flodesk.com/pricing and https://help.flodesk.com/en/articles/14551297 (edited 19 November 2026)
  * - Mailchimp Free limits: https://mailchimp.com/help/about-mailchimp-pricing-plans/
  *   Essentials from $13 and Standard from $20 at 500 contacts: Mailchimp’s plan pages.
- *   Prices above 500 contacts are not published as a static table here.
+ *   Above 500 contacts, the price is on Mailchimp’s pricing page when you select a contact count. Those tiers are not listed in this file.
  */
 import { mailcheapHref } from "./site";
 
@@ -363,7 +363,7 @@ export function quote(subs: number, issuesPerWeek: number): { emails: number; pe
     platform: "Constant Contact",
     plan: "Lite",
     monthly: null,
-    note: "Lite starts at $12/mo, Standard at $35/mo, and Premium at $80/mo. The bill then depends on contacts and sends, so for a specific list size, check current pricing. Prepay for 12 months is up to 15% off those starting prices ($10.20, $29.75, and $68). A 50% offer for three months is a promotion, not the list price. Checked 25 November 2026.",
+    note: "Lite starts at $12/mo, Standard at $35/mo, and Premium at $80/mo. The bill then depends on contacts and sends, so for a specific list size, check current pricing. Prepay for 12 months is up to 15% off those starting prices ($10.20, $29.75, and $68). A 50% offer for three months is a promotion, not the list price. Checked 30 November 2026.",
     href: "https://www.constantcontact.com/pricing",
     affiliate: false,
     available: false,
