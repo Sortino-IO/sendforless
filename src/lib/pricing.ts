@@ -1,6 +1,6 @@
 /**
  * Month-to-month USD list prices used by the calculator and articles.
- * Promotions are ignored. Checked 25 November 2026.
+ * Promotions are ignored. Checked 7 December 2026.
  *
  * A dollar amount is included only when it was read from the vendor’s own
  * pricing page, pricing file, or help article on that date. If a list size
@@ -15,11 +15,11 @@
  * - Substack: https://support.substack.com/hc/en-us/articles/360037607131-How-much-does-Substack-cost (updated 29 October 2026)
  * - Kit free plan: https://help.kit.com/en/articles/16627071-the-kit-free-plan (23 September 2026)
  *   Creator $39 up to 1,000 and the $59 / 3,000 example: https://help.kit.com/en/articles/2502679-billing-at-kit
- *   Pro $79 at 1,000 subscribers, monthly: https://kit.com/pricing
+ *   Further Creator and Pro tiers, and the 3.5% + 30¢ commerce fee on every plan: https://kit.com/pricing
  * - Flodesk Email and Everything: https://flodesk.com/pricing and https://help.flodesk.com/en/articles/14551297 (edited 19 November 2026)
  * - Mailchimp Free limits: https://mailchimp.com/help/about-mailchimp-pricing-plans/
- *   Essentials from $13 and Standard from $20 at 500 contacts: Mailchimp’s plan pages.
- *   Prices above 500 contacts are not published as a static table here.
+ *   Essentials, Standard, and Premium monthly list prices: the contact selector on
+ *   https://mailchimp.com/pricing/marketing/ (the 15% first-12-months offer is not used)
  */
 import { mailcheapHref } from "./site";
 
@@ -65,11 +65,84 @@ export const BEEHIIV_PRO: Band[] = [
   { max: 250000, monthly: 999, yearlyMo: 869 },
 ];
 
-/** Prices read from Kit’s help and the pricing page at 1,000 subscribers. Not a full slider. */
+/**
+ * Creator monthly list prices from kit.com/pricing, through the 25,000-subscriber
+ * tier. The billing help states the $39 and $59 examples. Higher tiers are the
+ * pricing page's own tier list. Annual billing is 12 months for the price of 10.
+ */
 export const KIT_CREATOR_KNOWN = [
   { max: 1000, monthly: 39 },
   { max: 3000, monthly: 59 },
+  { max: 5000, monthly: 89 },
+  { max: 8000, monthly: 119 },
+  { max: 10000, monthly: 139 },
+  { max: 15000, monthly: 169 },
+  { max: 20000, monthly: 189 },
+  { max: 25000, monthly: 199 },
 ] as const;
+
+/** Pro monthly list prices from the same Kit pricing page, through 25,000 subscribers. */
+export const KIT_PRO_KNOWN = [
+  { max: 1000, monthly: 79 },
+  { max: 3000, monthly: 99 },
+  { max: 5000, monthly: 139 },
+  { max: 8000, monthly: 169 },
+  { max: 10000, monthly: 189 },
+  { max: 15000, monthly: 249 },
+  { max: 20000, monthly: 269 },
+  { max: 25000, monthly: 279 },
+] as const;
+
+/**
+ * Mailchimp monthly list prices from the marketing pricing page contact selector.
+ * The band max is the top of the published contact range. The 15% offer for the
+ * first 12 months at 10,000 contacts or more is not included.
+ */
+export const MAILCHIMP_ESSENTIALS: Band[] = [
+  { max: 500, monthly: 13 },
+  { max: 1500, monthly: 26.5 },
+  { max: 2500, monthly: 45 },
+  { max: 5000, monthly: 75 },
+  { max: 10000, monthly: 110 },
+  { max: 15000, monthly: 180 },
+  { max: 20000, monthly: 230 },
+  { max: 25000, monthly: 270 },
+  { max: 30000, monthly: 300 },
+  { max: 40000, monthly: 340 },
+  { max: 50000, monthly: 385 },
+];
+
+export const MAILCHIMP_STANDARD: Band[] = [
+  { max: 500, monthly: 20 },
+  { max: 1500, monthly: 45 },
+  { max: 2500, monthly: 60 },
+  { max: 5000, monthly: 100 },
+  { max: 10000, monthly: 135 },
+  { max: 15000, monthly: 230 },
+  { max: 20000, monthly: 285 },
+  { max: 25000, monthly: 310 },
+  { max: 30000, monthly: 340 },
+  { max: 40000, monthly: 410 },
+  { max: 50000, monthly: 450 },
+  { max: 75000, monthly: 630 },
+  { max: 100000, monthly: 800 },
+];
+
+/** Premium's base is 10,000 contacts at $350. Lower selector stops still showed $350. */
+export const MAILCHIMP_PREMIUM: Band[] = [
+  { max: 10000, monthly: 350 },
+  { max: 15000, monthly: 465 },
+  { max: 20000, monthly: 535 },
+  { max: 25000, monthly: 620 },
+  { max: 30000, monthly: 685 },
+  { max: 40000, monthly: 750 },
+  { max: 50000, monthly: 815 },
+  { max: 75000, monthly: 900 },
+  { max: 100000, monthly: 1025 },
+  { max: 130000, monthly: 1150 },
+  { max: 150000, monthly: 1325 },
+  { max: 200000, monthly: 1600 },
+];
 
 export const GHOST_PUBLISHER: Band[] = [
   { max: 1000, monthly: 35, yearlyMo: 29 },
@@ -186,19 +259,24 @@ export function quote(subs: number, issuesPerWeek: number): { emails: number; pe
   const rows: QuoteRow[] = [];
 
   const kitFree = subs <= 10000;
+  const kitCreator = pickBand(KIT_CREATOR_KNOWN, subs);
+  const kitPro = pickBand(KIT_PRO_KNOWN, subs);
+  const kitPaid = kitCreator
+    ? `Creator at this list size is ${money(kitCreator.monthly)}/mo (up to ${kitCreator.max.toLocaleString("en-US")} subscribers).${kitPro ? ` Pro at this list size is ${money(kitPro.monthly)}/mo.` : ""}`
+    : "Check Kit’s pricing page for Creator and Pro at this list size.";
   rows.push({
     platform: "Kit",
     plan: kitFree ? "Free" : "Creator",
-    monthly: kitFree ? 0 : null,
+    monthly: kitFree ? 0 : kitCreator ? kitCreator.monthly : null,
     note: kitFree
-      ? `Free includes unlimited broadcasts up to 10,000 subscribers. Creator is $39/mo up to 1,000 subscribers, and Creator is $59/mo up to 3,000 (per Kit’s billing help), if you need sequences or visual automations. Pro is $79/mo at 1,000 subscribers. Above 3,000 subscribers on Creator, or above 1,000 on Pro, check Kit’s pricing page.`
-      : "Free stops at 10,000 subscribers. Creator is $39/mo up to 1,000 and Creator is $59/mo up to 3,000 (per Kit’s billing help). The price for this list size is on Kit’s pricing page.",
+      ? `Free includes unlimited broadcasts up to 10,000 subscribers. ${kitPaid} Sequences and visual automations need Creator. Commerce is 3.5% + $0.30 per sale on Free, Creator, and Pro, with card processing included.`
+      : `Free stops at 10,000 subscribers. ${kitPaid} Commerce is 3.5% + $0.30 per sale on Free, Creator, and Pro, with card processing included.`,
     href: "https://kit.com/pricing",
     affiliate: false,
-    available: kitFree,
+    available: kitFree || Boolean(kitCreator),
     initials: "Kt",
     avatar: "av-green",
-    priceKind: kitFree ? "known" : "check",
+    priceKind: kitFree || kitCreator ? "known" : "check",
   });
 
   rows.push({
@@ -318,7 +396,13 @@ export function quote(subs: number, issuesPerWeek: number): { emails: number; pe
     priceKind: "known",
   });
 
-  if (subs <= 250) {
+  const mcEss = pickBand(MAILCHIMP_ESSENTIALS, subs);
+  const mcStd = pickBand(MAILCHIMP_STANDARD, subs);
+  const mcPre = pickBand(MAILCHIMP_PREMIUM, subs);
+  const mcEssFits = Boolean(mcEss && emails <= mcEss.max * 10);
+  const mcStdFits = Boolean(mcStd && emails <= mcStd.max * 12);
+  const mcPreFits = Boolean(mcPre && subs <= 200000 && emails <= mcPre.max * 15);
+  if (subs <= 250 && emails <= 500) {
     rows.push({
       platform: "Mailchimp",
       plan: "Free",
@@ -331,12 +415,38 @@ export function quote(subs: number, issuesPerWeek: number): { emails: number; pe
       avatar: "av-yellow",
       priceKind: "known",
     });
-  } else if (subs <= 500) {
+  } else if (mcEssFits && mcEss) {
     rows.push({
       platform: "Mailchimp",
       plan: "Essentials",
-      monthly: 13,
-      note: "Essentials is $13/mo for up to 500 contacts. Standard is $20/mo for the same 500 contacts and includes longer automations. Essentials allows 10 times the contact limit in sends. Standard allows 12 times.",
+      monthly: mcEss.monthly,
+      note: `Essentials at the up-to-${mcEss.max.toLocaleString("en-US")} contact tier. Standard at this tier is ${mcStd ? money(mcStd.monthly) : "not sold at this contact count"}/mo. Essentials allows 10 times the contact limit in sends. Standard allows 12 times. Unsubscribed contacts count until you archive them. A 15% offer for the first 12 months applies at 10,000 contacts or more. It is not this list price.`,
+      href: "https://mailchimp.com/pricing/marketing/",
+      affiliate: false,
+      available: true,
+      initials: "Mc",
+      avatar: "av-yellow",
+      priceKind: "known",
+    });
+  } else if (mcStdFits && mcStd) {
+    rows.push({
+      platform: "Mailchimp",
+      plan: "Standard",
+      monthly: mcStd.monthly,
+      note: `Essentials does not cover this send volume at the contact tier. Standard at the up-to-${mcStd.max.toLocaleString("en-US")} contact tier allows 12 times that limit in sends. Unsubscribed contacts count until you archive them.`,
+      href: "https://mailchimp.com/pricing/marketing/",
+      affiliate: false,
+      available: true,
+      initials: "Mc",
+      avatar: "av-yellow",
+      priceKind: "known",
+    });
+  } else if (mcPreFits && mcPre) {
+    rows.push({
+      platform: "Mailchimp",
+      plan: "Premium",
+      monthly: mcPre.monthly,
+      note: `Premium at the up-to-${mcPre.max.toLocaleString("en-US")} contact tier. The help article says the Premium base includes 10,000 contacts and the plan stores up to 200,000. Sends are 15 times the contact limit.`,
       href: "https://mailchimp.com/pricing/marketing/",
       affiliate: false,
       available: true,
@@ -349,7 +459,7 @@ export function quote(subs: number, issuesPerWeek: number): { emails: number; pe
       platform: "Mailchimp",
       plan: "Standard",
       monthly: null,
-      note: "Check current pricing. Essentials is $13/mo and Standard is $20/mo, both for up to 500 contacts. Above 500 contacts Mailchimp prices each tier on its pricing page. Unsubscribed contacts count until you archive them.",
+      note: "Check current pricing. Above 200,000 contacts, or when the send volume does not fit a published tier, Mailchimp asks you to contact them. Unsubscribed contacts count until you archive them.",
       href: "https://mailchimp.com/pricing/marketing/",
       affiliate: false,
       available: false,
@@ -363,7 +473,7 @@ export function quote(subs: number, issuesPerWeek: number): { emails: number; pe
     platform: "Constant Contact",
     plan: "Lite",
     monthly: null,
-    note: "Lite starts at $12/mo, Standard at $35/mo, and Premium at $80/mo. The bill then depends on contacts and sends, so for a specific list size, check current pricing. Prepay for 12 months is up to 15% off those starting prices ($10.20, $29.75, and $68). A 50% offer for three months is a promotion, not the list price. Checked 25 November 2026.",
+    note: "Lite starts at $12/mo, Standard at $35/mo, and Premium at $80/mo. The bill then depends on contacts and sends, so for a specific list size, check current pricing. Prepay for 12 months is up to 15% off those starting prices ($10.20, $29.75, and $68). A 50% offer for three months is a promotion, not the list price. Checked 7 December 2026.",
     href: "https://www.constantcontact.com/pricing",
     affiliate: false,
     available: false,

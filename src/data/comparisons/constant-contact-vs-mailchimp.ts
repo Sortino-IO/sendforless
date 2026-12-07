@@ -19,7 +19,7 @@ export const constantContactVsMailchimp: CompareDoc = {
   linkA: { href: "https://www.constantcontact.com/pricing", label: "Constant Contact pricing" },
   linkB: { href: "https://mailchimp.com/pricing/marketing/", label: "Mailchimp pricing" },
   differencesIntro: [
-    `Mailchimp and Constant Contact are both priced by the contacts you store. Constant Contact's pricing page, checked 25 November 2026, says Lite starts at $12 a month, Standard at $35, and Premium at $80. The same page shows 50% off for three months. That offer is a promotion, not the list price. Prepay for 12 months is up to 15% off the starting prices: $10.20, $29.75, and $68. The exact tier still depends on contacts and sends.`,
+    `Mailchimp and Constant Contact are both priced by the contacts you store. Constant Contact's pricing page, checked 7 December 2026, says Lite starts at $12 a month, Standard at $35, and Premium at $80. The same page shows 50% off for three months. That offer is a promotion, not the list price. Prepay for 12 months is up to 15% off the starting prices: $10.20, $29.75, and $68. The exact tier still depends on contacts and sends.`,
     `Mailchimp vs Constant Contact follows the same rule. Essentials starts at $13 a month and Standard at $20, both for up to 500 contacts. Premium starts at $350. Above 500 contacts on Essentials and Standard, check current pricing. Unsubscribed contacts count on Mailchimp until you archive them. Full notes are on <a href="/pricing/mailchimp/">Mailchimp pricing</a>.`,
   ],
   differences: [
@@ -31,7 +31,7 @@ export const constantContactVsMailchimp: CompareDoc = {
     {
       topic: "Price at 4,000 contacts",
       favors: "Unknown until both pages are open",
-      why: "Neither vendor publishes a static dollar for 4,000 contacts on either pricing page (checked 25 November 2026). Both say the tier follows the contact count.",
+      why: "Constant Contact does not publish a static dollar for 4,000 contacts. Mailchimp's 2,501 to 5,000 band is Essentials at $75 and Standard at $100, checked 7 December 2026.",
     },
     {
       topic: "Free sending",
@@ -52,10 +52,10 @@ export const constantContactVsMailchimp: CompareDoc = {
   pricingIntro: [
     `Constant Contact also lists users as 2 on Lite in the comparison table and "one user" in the FAQ answer for Lite. Both lines are on the pricing page. Check the account before you rely on a second seat. Standard lists 3 users. Premium lists unlimited users. Inbox preview is a $10 a month add-on on Lite and Standard. SMS on Lite and Standard starts at $10 a month for up to 500 messages, US only. Premium includes 500 SMS messages.`,
     `Nonprofit pricing is not the same offer. Constant Contact gives 20% off when you prepay for six months, or 30% off when you prepay for 12 months, and no discount on monthly billing. A US nonprofit sends a 501(c)(3) or 501(c)(6) letter, and the page says not to buy prepay until the rate is confirmed. Mailchimp's nonprofit discount is 15% after approval, and it is not retroactive. See <a href="/pricing/mailchimp/">Mailchimp pricing</a> for that help article.`,
-    `At 4,000 contacts both of these rows say check current pricing.`,
+    `At 4,000 contacts Constant Contact says check current pricing. Mailchimp's 2,501 to 5,000 band is Essentials at $75 and Standard at $100.`,
   ],
   featuresIntro: [
-    `Rows come from constantcontact.com/pricing and from Mailchimp's pricing page and the help article About Mailchimp Pricing Plans. Checked 25 November 2026.`,
+    `Rows come from constantcontact.com/pricing and from Mailchimp's pricing page and the help article About Mailchimp Pricing Plans. Checked 7 December 2026.`,
   ],
   matrix: [
     {
@@ -64,7 +64,7 @@ export const constantContactVsMailchimp: CompareDoc = {
         { feature: "Entry list price", a: "Lite from $12/mo", b: "Essentials from $13/mo, up to 500 contacts" },
         { feature: "Next plan's starting price", a: "Standard from $35/mo", b: "Standard from $20/mo, up to 500 contacts" },
         { feature: "Highest starting price", a: "Premium from $80/mo", b: "Premium from $350/mo" },
-        { feature: "Price at 4,000 contacts", a: "Check current pricing", b: "Check current pricing" },
+        { feature: "Price at 4,000 contacts", a: "Check current pricing", b: "Essentials $75. Standard $100" },
         { feature: "Send multiple", a: "10×, 12×, or 24× contacts", b: "10×, 12×, or 15× the contact limit" },
         { feature: "Overage", a: "$0.002 per extra send", b: "Paid plans bill the overage. Free pauses." },
         { feature: "12-month prepay", a: "Up to 15% off the starting price ($10.20, $29.75, $68)", b: "Annual for Premium and Standard at 10,000+ contacts. Contact sales." },
@@ -86,7 +86,7 @@ export const constantContactVsMailchimp: CompareDoc = {
       id: "contacts",
       title: "How each one counts people",
       paragraphs: [
-        `Mailchimp's help article counts subscribed, unsubscribed, and non-subscribed contacts. Archived, cleaned, and deleted contacts do not count. Constant Contact's pricing FAQ says you pay for the contacts on the list and that every plan's send limit is a multiple of that count. It does not, on the page checked 25 November 2026, spell out unsubscribed people the way Mailchimp's help article does. Archive in Mailchimp before you compare both tiers, or you will pay for people you no longer mail.`,
+        `Mailchimp's help article counts subscribed, unsubscribed, and non-subscribed contacts. Archived, cleaned, and deleted contacts do not count. Constant Contact's pricing FAQ says you pay for the contacts on the list and that every plan's send limit is a multiple of that count. It does not, on the page checked 7 December 2026, spell out unsubscribed people the way Mailchimp's help article does. Archive in Mailchimp before you compare both tiers, or you will pay for people you no longer mail.`,
       ],
     },
     {
@@ -136,12 +136,12 @@ export const constantContactVsMailchimp: CompareDoc = {
     `Deleting a Mailchimp account is permanent. Pause or Cancel Your Account is the help article: Manage my plan, Delete my account, type DELETE. Export first.`,
   ],
   cheaper: [
-    `At 4,000 weekly subscribers MailCheap Starter is $19 if the month fits 20,000 emails. At that size, check current pricing for both Constant Contact and Mailchimp. Kit Free is $0 for broadcasts under 10,000 subscribers. The affiliate link is <a href="${mc}" rel="sponsored nofollow noopener">MailCheap pricing</a>.`,
+    `At 4,000 weekly subscribers MailCheap Starter is $19 if the month fits 20,000 emails. At that size, check current pricing for Constant Contact. Mailchimp Essentials is $75 and Standard is $100. Kit Free is $0 for broadcasts under 10,000 subscribers. The affiliate link is <a href="${mc}" rel="sponsored nofollow noopener">MailCheap pricing</a>.`,
   ],
   faqs: [
     {
       q: "How much does Constant Contact cost compared with Mailchimp?",
-      a: "<p>Lite starts at $12 a month, Standard at $35, and Premium at $80. Mailchimp Essentials starts at $13 and Standard at $20, both for up to 500 contacts. Premium starts at $350. At a larger list, check current pricing on both sites. Checked 25 November 2026.</p>",
+      a: "<p>Lite starts at $12 a month, Standard at $35, and Premium at $80. Mailchimp Essentials starts at $13 and Standard at $20, both for up to 500 contacts. Premium starts at $350. At a larger list, check current pricing on both sites. Checked 7 December 2026.</p>",
     },
     {
       q: "Is Constant Contact better than Mailchimp?",

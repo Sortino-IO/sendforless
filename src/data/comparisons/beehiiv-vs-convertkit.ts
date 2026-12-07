@@ -18,7 +18,7 @@ export const beehiivVsConvertkit: CompareDoc = {
   linkB: { href: "https://kit.com/pricing", label: "Kit pricing" },
   differencesIntro: [
     `The free caps do not match. beehiiv Free is $0 up to 2,500 subscribers, with unlimited sends and the recommendation network, and without automations or paid subscriptions. Kit Free is $0 up to 10,000 subscribers, with unlimited broadcasts, forms, landing pages, tagging, and digital products. Sequences and visual automations are paid. At 4,000 subscribers, beehiiv Lite is $109 a month ($95 annual effective, $1,140 a year) and Kit broadcasts are still $0.`,
-    `Kit Creator is $39 a month up to 1,000 subscribers and $59 a month up to 3,000, from the billing help. Annual billing is 12 months for the price of 10. Pro is $79 a month at 1,000 subscribers. Above 3,000 on Creator, check the pricing page. beehiiv's full buckets are on <a href="/pricing/beehiiv/">beehiiv pricing</a>. Kit's notes are on <a href="/pricing/convertkit/">Kit pricing</a>.`,
+    `Kit Creator is $39 a month up to 1,000 subscribers and $59 a month up to 3,000, from the billing help. Annual billing is 12 months for the price of 10. Pro is $79 a month at 1,000 subscribers. Creator is $89 a month up to 5,000 subscribers on the pricing page. beehiiv's full buckets are on <a href="/pricing/beehiiv/">beehiiv pricing</a>. Kit's notes are on <a href="/pricing/convertkit/">Kit pricing</a>.`,
   ],
   differences: [
     {
@@ -52,7 +52,7 @@ export const beehiivVsConvertkit: CompareDoc = {
     `beehiiv annual is the yearly total divided by 12. Kit annual is 10 months' price for 12 months, which is a different discount. Compare monthly with monthly, or annual with annual. At 4,000 subscribers, five weekly sends are 4,000 × 5 = 20,000 emails, before welcome emails and tests.`,
   ],
   featuresIntro: [
-    `beehiiv cells are from the pricing file. Kit cells are from the free-plan article (23 September 2026), the billing article, and the pricing page. Checked 25 November 2026.`,
+    `beehiiv cells are from the pricing file. Kit cells are from the free-plan article (23 September 2026), the billing article, and the pricing page. Checked 7 December 2026.`,
   ],
   matrix: [
     {
@@ -73,7 +73,7 @@ export const beehiivVsConvertkit: CompareDoc = {
         { feature: "Paid recommendations", a: "Lite and Pro", b: "Earning requires a paid plan" },
         { feature: "Ad network", a: "Lite and Pro, not every region, not in trial", b: "Not in the Kit docs" },
         { feature: "Automations", a: "Lite: 10 live. Pro: unlimited. Free: no", b: "Creator and Pro. Free can view the screens only" },
-        { feature: "Paid subscriptions", a: "Lite and Pro, 0% platform fee", b: "On Free. Kit charges 3.5% + 30¢ per sale on Free, card processing included (kit.com/pricing, checked 25 November 2026)." },
+        { feature: "Paid subscriptions", a: "Lite and Pro, 0% platform fee", b: "On Free. Kit charges 3.5% + 30¢ per sale on every plan, including Free, with card processing included (kit.com/pricing, checked 7 December 2026)." },
         { feature: "API and agents", a: "Read MCP on Free. Write on Lite. Send API on Pro", b: "API on Free. AI connectors on paid plans" },
       ],
     },
@@ -95,7 +95,7 @@ export const beehiivVsConvertkit: CompareDoc = {
       paragraphs: [
         `Kit Free does not run sequences. Creator does. At 1,000 subscribers Creator is $39 a month, against beehiiv Lite at $59 for the same bucket if you need beehiiv automations. Lite includes 10 live automations, with email, delay, tags, branches, and triggers for signups, tags, surveys, and purchases. Click-triggered automations and A/B splits inside automations are Pro. If you need 11 live workflows, Lite's cap is the reason to look at Pro or at Kit.`,
         `Kit segments and tags are on Free. beehiiv segments are capped: 3 on Free, 10 on Lite, unlimited on Pro. A free beehiiv account can outgrow segments before it outgrows the 2,500-subscriber cap. Kit's free plan does not have that segment count in the help article. It says tagging and segmentation are included.`,
-        `Above 3,000 subscribers, do not assume Creator stays at $59. The billing article's published example stops at the 3,000 tier. Check Kit's pricing page and write that number next to Lite. At 10,000 subscribers Lite is $139 a month. Kit broadcasts are $0 until you need the sequence.`,
+        `Above 3,000 subscribers, Creator is $89 a month up to 5,000 and $139 a month up to 10,000 on the pricing page. At 10,000 subscribers Lite is also $139 a month. Kit broadcasts are $0 until you need the sequence.`,
       ],
     },
     {
@@ -103,7 +103,7 @@ export const beehiivVsConvertkit: CompareDoc = {
       title: "Paid newsletters",
       paragraphs: [
         `beehiiv takes 0% of paid subscription revenue on Lite and Pro and charges the subscriber tier instead. Stripe is 2.9% + $0.30. Free cannot sell subscriptions. One paid tier is on Lite. Unlimited tiers are on Pro. Digital products exist on Free with a cap of 1 product.`,
-        `Kit's free-plan article puts digital products and subscriptions on Free. You can sell without Creator. Kit charges 3.5% + 30¢ per sale on Free, card processing included (kit.com/pricing, checked 25 November 2026). You cannot earn from Paid Recommendations on Free, and you cannot run the email sequence that sells the product unless you upgrade. If the sale is a single checkout link inside a broadcast, Kit Free can be enough. If the sale is a week of emails, Creator is the bill.`,
+        `Kit's free-plan article puts digital products and subscriptions on Free. You can sell without Creator. Kit charges 3.5% + 30¢ per sale on every plan, including Free, with card processing included (kit.com/pricing, checked 7 December 2026). You cannot earn from Paid Recommendations on Free, and you cannot run the email sequence that sells the product unless you upgrade. If the sale is a single checkout link inside a broadcast, Kit Free can be enough. If the sale is a week of emails, Creator is the bill.`,
         `Moving a paid subscriber between these two does not move the card on file. Export the address, recreate the offer, and charge again. beehiiv data exports are listed on every plan. Kit's paid plans mention a migration service. Confirm that service on Kit's site if you are paying for it.`,
       ],
     },
@@ -145,7 +145,7 @@ export const beehiivVsConvertkit: CompareDoc = {
     ],
   },
   who: [
-    `Choose Kit when the list is under 10,000 and the work is broadcasts, a simple product link, or forms. At 4,000 subscribers that price is $0. Choose Creator when a sequence has a job and the tier is one Kit publishes: $39 up to 1,000, $59 up to 3,000. Above that, open Kit's pricing page before you call Creator cheaper than Lite.`,
+    `Choose Kit when the list is under 10,000 and the work is broadcasts, a simple product link, or forms. At 4,000 subscribers that price is $0. Choose Creator when a sequence has a job. Creator is $39 up to 1,000, $59 up to 3,000, and $89 up to 5,000. At 4,000 subscribers that is $89, against Lite at $109.`,
     `Choose beehiiv when you want the publication stack: recommendations plus, on Lite, ads, automations, and paid subscriptions at 0% plus the monthly bucket. At 4,000 subscribers that bucket is $109 a month. Choose it over Kit Free only if those paid features are in use. Paying $109 to duplicate a broadcast Kit still sends for $0 is a choice you can decline.`,
     `Choose neither for a plain send once both free plans are too small or too limited. That is the MailCheap section. Choose Ghost if members need a site you theme and a Stripe account you own. That comparison is <a href="/compare/ghost-vs-substack/">Ghost vs Substack</a>, with beehiiv's fee math on <a href="/compare/beehiiv-vs-substack/">beehiiv vs Substack</a>.`,
   ],

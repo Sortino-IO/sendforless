@@ -17,7 +17,7 @@ export const mailcheapVsBeehiiv: CompareDoc = {
   linkA: { href: mc, label: "MailCheap pricing (affiliate)", affiliate: true },
   linkB: { href: "https://www.beehiiv.com/pricing", label: "beehiiv pricing" },
   differencesIntro: [
-    `At 4,000 subscribers and one issue a week, MailCheap Starter is $19 a month and beehiiv Lite is $109 a month. Those are month-to-month list prices checked 25 November 2026. MailCheap's plans help and pricing page list Starter at 20,000 emails and 10,000 subscribers. The 4.33-week estimate is about 17,334 emails, which fits. If you also send welcome emails or tests, price Growth at $39.`,
+    `At 4,000 subscribers and one issue a week, MailCheap Starter is $19 a month and beehiiv Lite is $109 a month. Those are month-to-month list prices checked 7 December 2026. MailCheap's plans help and pricing page list Starter at 20,000 emails and 10,000 subscribers. The 4.33-week estimate is about 17,334 emails, which fits. If you also send welcome emails or tests, price Growth at $39.`,
     `beehiiv does not meter sends. Lite at the up-to-5,000 bucket is $109 a month or $1,140 a year ($95 a month). Free is $0 only through 2,500 subscribers, and it omits automations, paid subscriptions, and the ad network. Full beehiiv buckets are on <a href="/pricing/beehiiv/">beehiiv pricing</a>. The MailCheap write-up is the <a href="/reviews/mailcheap/">review</a>.`,
   ],
   differences: [
@@ -53,7 +53,7 @@ export const mailcheapVsBeehiiv: CompareDoc = {
     `Plans above the published tables: MailCheap asks you to talk to them past 5 million emails a month. beehiiv Enterprise is custom, and Lite stops at 100,000 subscribers. Pro continues through 250,000.`,
   ],
   featuresIntro: [
-    `MailCheap says every hosted plan includes the same features and the plan picks the volume. The rows below use the plans help, the sending and deliverability help, the MCP docs, the self-hosted page, and the November 2026 changelog notes for automations, segments, and themes. beehiiv rows use the pricing file. Checked 25 November 2026.`,
+    `MailCheap says every hosted plan includes the same features and the plan picks the volume. The rows below use the plans help, the sending and deliverability help, the MCP docs, the self-hosted page, and the November 2026 changelog notes for automations, segments, and themes. beehiiv rows use the pricing file. Checked 7 December 2026.`,
   ],
   matrix: [
     {
