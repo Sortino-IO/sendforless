@@ -17,24 +17,24 @@ export const mailerliteVsMailchimp: CompareDoc = {
   linkA: { href: "https://www.mailerlite.com/pricing", label: "MailerLite pricing" },
   linkB: { href: "https://mailchimp.com/pricing/marketing/", label: "Mailchimp pricing" },
   differencesIntro: [
-    `Both tools send campaigns and run automations. The real difference is what you pay. MailerLite publishes every Comfort and Power tier through 200,000 subscribers in <a href="https://www.mailerlite.com/pricing.md">mailerlite.com/pricing.md</a> (file dated 8 September 2026, checked 25 November 2026). Mailchimp's marketing pricing page does not show a static dollar above 500 contacts. <a href="https://mailchimp.com/landers/pricing/essentials/">Essentials</a> starts at $13 a month and <a href="https://mailchimp.com/landers/pricing/standard/">Standard</a> starts at $20 a month, each for up to 500 contacts.`,
+    `Both tools send campaigns and run automations. The real difference is what you pay. MailerLite publishes every Comfort and Power tier through 200,000 subscribers in <a href="https://www.mailerlite.com/pricing.md">mailerlite.com/pricing.md</a> (file dated 8 September 2026, checked 7 December 2026). Mailchimp's marketing pricing page shows a monthly dollar for each contact band. At 2,501 to 5,000 contacts, Essentials is $75 and Standard is $100. <a href="https://mailchimp.com/landers/pricing/essentials/">Essentials</a> starts at $13 a month and <a href="https://mailchimp.com/landers/pricing/standard/">Standard</a> starts at $20 a month, each for up to 500 contacts.`,
     `A second difference is who counts. MailerLite bills active subscribers. Unsubscribed and bounced people do not count, but anyone active at any point in the billing cycle still counts until the anniversary, even if you delete them. Mailchimp's help counts subscribed, unsubscribed, and non-subscribed contacts. Archived, cleaned, and deleted contacts do not. A list you never cleaned can cost more on Mailchimp than the active-reader count suggests.`,
   ],
   differences: [
     {
       topic: "Price at 1,000 subscribers, weekly",
       favors: "MailerLite, on a published number",
-      why: "Comfort is $19 a month, or $17.10 on annual billing. Mailchimp is past the 500-contact starting price, so check current pricing.",
+      why: "Comfort is $19 a month, or $17.10 on annual billing. Mailchimp Essentials at the up-to-1,500 band is $26.50, and Standard is $45.",
     },
     {
       topic: "Price at 5,000 subscribers, weekly",
       favors: "MailerLite, again on a published number",
-      why: "Comfort is $49 a month ($44.10 annual effective). The weekly estimate is about 21,667 emails, under Comfort's 50,000-email cap at that tier. Mailchimp: check current pricing.",
+      why: "Comfort is $49 a month ($44.10 annual effective). The weekly estimate is about 21,667 emails, under Comfort's 50,000-email cap at that tier. Mailchimp Essentials at that band is $75, and Standard is $100.",
     },
     {
       topic: "Price at 25,000 subscribers, weekly",
       favors: "Whichever quote you actually open",
-      why: "Comfort is $179 a month ($161.10 annual). Power, with no email cap, is $239 a month. Mailchimp Standard stores up to 100,000 contacts, but the dollar is on Mailchimp's page.",
+      why: "Comfort is $179 a month ($161.10 annual). Power, with no email cap, is $239 a month. At the up-to-25,000 band, Mailchimp Essentials is $270 and Standard is $310.",
     },
     {
       topic: "Free plan that can send",
@@ -157,7 +157,7 @@ export const mailerliteVsMailchimp: CompareDoc = {
       "Going over a paid contact limit bills extra instead of hard-stopping the send.",
     ],
     cons: [
-      "Above 500 contacts, check current pricing. There is no published table.",
+      "Above 500 contacts, use the contact band on Mailchimp's pricing page. At 2,501 to 5,000 contacts, Essentials is $75 and Standard is $100.",
       "Unsubscribed and non-subscribed contacts count until you archive them.",
       "Essentials flows stop at 4 steps. Longer automation means Standard.",
       "Free is 500 sends a month and 250 a day, which a weekly letter outgrows quickly.",
@@ -182,11 +182,11 @@ export const mailerliteVsMailchimp: CompareDoc = {
   faqs: [
     {
       q: "Is MailerLite cheaper than Mailchimp?",
-      a: "<p>At 500 subscribers, Comfort is $12 a month and Essentials is $13, so the published starting prices are close. At 1,000, 5,000, 10,000, and 25,000 subscribers, Comfort is $19, $49, $89, and $179 a month. Mailchimp does not publish those tiers as a static table. Check current pricing on mailchimp.com, then compare the quote with Comfort.</p>",
+      a: "<p>At 500 subscribers, Comfort is $12 a month and Essentials is $13, so the published starting prices are close. At 1,000, 5,000, 10,000, and 25,000 subscribers, Comfort is $19, $49, $89, and $179 a month. Mailchimp's contact selector shows Essentials at $26.50, $75, $110, and $270 for the 1,000, 5,000, 10,000, and 25,000 bands. Standard at those bands is $45, $100, $135, and $310.</p>",
     },
     {
       q: "How much is MailerLite for 10,000 subscribers?",
-      a: "<p>Comfort is $89 a month, or $80.10 on annual billing. Power is $129 a month, or $116.10 annually. Comfort's email cap at that tier is 100,000. A weekly issue uses about 43,334 of them. Checked 25 November 2026 in MailerLite's pricing file.</p>",
+      a: "<p>Comfort is $89 a month, or $80.10 on annual billing. Power is $129 a month, or $116.10 annually. Comfort's email cap at that tier is 100,000. A weekly issue uses about 43,334 of them. Checked 7 December 2026 in MailerLite's pricing file.</p>",
     },
     {
       q: "Does Mailchimp charge for unsubscribed contacts?",

@@ -17,7 +17,7 @@ export const ghostVsSubstack: CompareDoc = {
   linkA: { href: "https://ghost.org/pricing/", label: "Ghost pricing" },
   linkB: { href: "https://support.substack.com/hc/en-us/articles/360037607131-How-much-does-Substack-cost", label: "Substack pricing help" },
   differencesIntro: [
-    `Ghost(Pro) prices members, not a percent of revenue. The numbers below are from ghost.org/js/pricing.min.js, the file the pricing page loads, read 25 November 2026. Starter is $18 a month or $180 a year ($15 a month) and stops at 1,000 members. It does not include paid subscriptions. Publisher at 1,000 members is $35 a month or $348 a year ($29 a month). At the up-to-5,000 band, Publisher is $75 a month or $756 a year ($63). At 10,000 members it is $105 a month or $1,056 a year ($88). At 25,000 it is $169 a month or $1,692 a year ($141). Business is $239 a month through 10,000 members, or $2,388 a year ($199).`,
+    `Ghost(Pro) prices members, not a percent of revenue. The numbers below are from ghost.org/js/pricing.min.js, the file the pricing page loads, read 7 December 2026. Starter is $18 a month or $180 a year ($15 a month) and stops at 1,000 members. It does not include paid subscriptions. Publisher at 1,000 members is $35 a month or $348 a year ($29 a month). At the up-to-5,000 band, Publisher is $75 a month or $756 a year ($63). At 10,000 members it is $105 a month or $1,056 a year ($88). At 25,000 it is $169 a month or $1,692 a year ($141). Business is $239 a month through 10,000 members, or $2,388 a year ($199).`,
     `Substack charges $0 to publish at any list size and 10% when readers pay, plus Stripe. The help article updated 29 October 2026 quotes 2.9% + $0.30 for US cards and 0.7% for Stripe Billing. A custom domain is $50 once. Ghost's pricing page says paid plans take 0% from Ghost. You pay Stripe yourself, because the customer record is yours. See <a href="/pricing/ghost/">Ghost pricing</a> and <a href="/pricing/substack/">Substack pricing</a>.`,
   ],
   differences: [
@@ -162,7 +162,7 @@ export const ghostVsSubstack: CompareDoc = {
     },
     {
       q: "How much is Ghost at 10,000 members?",
-      a: "<p>Publisher is $105 a month, or $88 a month billed annually ($1,056 a year). Business is $239 a month, or $199 a month billed annually ($2,388 a year). Starter does not cover 10,000 members. Checked 25 November 2026 in Ghost's pricing file.</p>",
+      a: "<p>Publisher is $105 a month, or $88 a month billed annually ($1,056 a year). Business is $239 a month, or $199 a month billed annually ($2,388 a year). Starter does not cover 10,000 members. Checked 7 December 2026 in Ghost's pricing file.</p>",
     },
     {
       q: "Does Ghost take a percentage?",

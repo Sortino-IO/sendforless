@@ -9,6 +9,8 @@ import {
   FLODESK_EMAIL_MONTHLY,
   GHOST_PUBLISHER,
   KIT_CREATOR_KNOWN,
+  MAILCHIMP_ESSENTIALS,
+  MAILCHIMP_STANDARD,
   emailsPerMonth,
   mailcheapPlan,
   mailerlitePlan,
@@ -35,8 +37,13 @@ export function scenarioCell(platform: string, subs: number): ScenarioCell {
   }
   if (platform === "Mailchimp") {
     if (subs <= 250) return { monthly: "$0 Free", annual: "$0 Free" };
-    if (subs <= 500) return { monthly: "$13 Essentials", annual: "Check current pricing" };
-    return { monthly: "Check current pricing", annual: "Check current pricing" };
+    const essentials = pickBand(MAILCHIMP_ESSENTIALS, subs);
+    const standard = pickBand(MAILCHIMP_STANDARD, subs);
+    if (!essentials && !standard) return { monthly: "Check current pricing", annual: "Check current pricing" };
+    const parts = [];
+    if (essentials) parts.push(`${money(essentials.monthly)} Essentials`);
+    if (standard) parts.push(`${money(standard.monthly)} Standard`);
+    return { monthly: parts.join(". "), annual: "Check current pricing" };
   }
   if (platform === "beehiiv") {
     const lite = pickBand(BEEHIIV_LITE, subs);
@@ -59,17 +66,23 @@ export function scenarioCell(platform: string, subs: number): ScenarioCell {
     };
   }
   if (platform === "Kit") {
-    if (subs > 10000) return { monthly: "Check current pricing", annual: "Check current pricing" };
     const creator = KIT_CREATOR_KNOWN.find((band) => subs <= band.max);
-    if (!creator) {
+    if (subs <= 10000) {
+      if (!creator) {
+        return {
+          monthly: "$0 Free for broadcasts. Creator: Check current pricing",
+          annual: "$0 Free. Creator annual: Check current pricing",
+        };
+      }
       return {
-        monthly: "$0 Free for broadcasts. Creator: Check current pricing",
-        annual: "$0 Free. Creator annual: Check current pricing",
+        monthly: `$0 Free. Creator ${money(creator.monthly)}`,
+        annual: `$0 Free. Creator ${money(tenMonths(creator.monthly))}`,
       };
     }
+    if (!creator) return { monthly: "Check current pricing", annual: "Check current pricing" };
     return {
-      monthly: `$0 Free. Creator ${money(creator.monthly)}`,
-      annual: `$0 Free. Creator ${money(tenMonths(creator.monthly))}`,
+      monthly: `${money(creator.monthly)} Creator`,
+      annual: `${money(tenMonths(creator.monthly))} Creator`,
     };
   }
   if (platform === "Flodesk") {

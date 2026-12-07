@@ -177,7 +177,7 @@ export const beehiivVsSubstack: CompareDoc = {
     },
     {
       q: "What is beehiiv at 10,000 subscribers?",
-      a: "<p>Lite is $139 a month, or $119 a month billed annually ($1,428 a year). Pro is $239 a month, or $199 annual effective. Sends are unlimited. Checked 25 November 2026.</p>",
+      a: "<p>Lite is $139 a month, or $119 a month billed annually ($1,428 a year). Pro is $239 a month, or $199 annual effective. Sends are unlimited. Checked 7 December 2026.</p>",
     },
     {
       q: "Can I move paid subscribers from Substack to beehiiv?",

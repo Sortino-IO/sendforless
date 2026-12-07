@@ -48,12 +48,12 @@ export const flodeskVsMailchimp: CompareDoc = {
     },
   ],
   pricingIntro: [
-    `Flodesk's annual price is two months free against monthly, which is how $46 becomes $38 and $99 becomes $79. Pay the yearly total up front. Legacy Lite, Pro, and older unlimited plans are not for sale to new members. If you already have one, Flodesk's help says it keeps its price until you switch, and you cannot return to it after you leave. At 4,000 subscribers, five weekly sends are 4,000 × 5 = 20,000 emails, before welcome emails and tests.`,
+    `Flodesk's annual price is two months free against monthly, which is how $46 becomes $38 and $99 becomes $79. Pay the yearly total up front. Legacy Lite, Pro, and older unlimited plans are not for sale to new members. If you already have a tiered Lite, Pro, or Everything plan, Flodesk's help says it still moves up or down a tier at the next billing date when the subscriber count crosses a tier limit. It does not move you onto the new unlimited plans unless you switch. You cannot return to a legacy plan after you switch or cancel. At 4,000 subscribers, five weekly sends are 4,000 × 5 = 20,000 emails, before welcome emails and tests.`,
     `Mailchimp Essentials stores up to 50,000 contacts and allows 10 times that limit in sends. Standard stores up to 100,000 and allows 12 times. Premium stores up to 200,000 and allows 15 times, with a base tier that includes 10,000 contacts. Premium's dollar amount is on mailchimp.com. A contact is subscribed, unsubscribed, or non-subscribed. Archive people you no longer mail before you accept a tier.`,
     `The calculator above is these two plans only, at whatever list size you type. The table under it is locked to one issue a week so it still makes sense with JavaScript off. Flodesk does not meter that issue. Mailchimp does, at 10 or 12 times the contact limit depending on the plan.`,
   ],
   featuresIntro: [
-    `Flodesk rows come from flodesk.com/pricing and the unlimited-plans help article edited 19 November 2026. Mailchimp rows come from the pricing-plans help and the Essentials and Standard landers. Checked 25 November 2026.`,
+    `Flodesk rows come from flodesk.com/pricing and the unlimited-plans help article edited 19 November 2026. Mailchimp rows come from the pricing-plans help and the Essentials and Standard landers. Checked 7 December 2026.`,
   ],
   matrix: [
     {
@@ -147,7 +147,7 @@ export const flodeskVsMailchimp: CompareDoc = {
     ],
   },
   who: [
-    `Choose Flodesk Email when the list is already past a few thousand, you want the layout tools, and you have confirmed Mailchimp's quote for that contact count is higher than $46. At 4,000 subscribers the Flodesk side of the card is $46 a month regardless. The Mailchimp side stays "check current pricing" until you read your tier. Annual Flodesk is $456 a year, which is $38 a month only if you pay the year up front.`,
+    `Choose Flodesk Email when the list is already past a few thousand, you want the layout tools, and you have confirmed Mailchimp's quote for that contact count is higher than $46. At 4,000 subscribers the Flodesk side of the card is $46 a month regardless. Mailchimp Essentials is $75 and Standard is $100 at the 2,501 to 5,000 band, so Email at $46 is the lower monthly list price at 4,000 subscribers. Annual Flodesk is $456 a year, which is $38 a month only if you pay the year up front.`,
     `Choose Mailchimp when 500 contacts at $20 Standard (or $13 Essentials) still covers you, or when the account's automations and store data are the thing you would miss. Choose Mailchimp Standard rather than Essentials if the journey is longer than 4 steps, and get that price from Mailchimp before you cancel Flodesk.`,
     `Choose a send-only tool instead of either when you will not use Flodesk's templates or Mailchimp's audiences. MailCheap Starter is $19 at 4,000 weekly subscribers, with the five-week caveat in the next section. Kit Free is $0 under 10,000 if you only broadcast. Those are different products. The design work is why someone pays Flodesk's flat rate.`,
   ],
@@ -163,7 +163,7 @@ export const flodeskVsMailchimp: CompareDoc = {
   faqs: [
     {
       q: "How does Mailchimp vs Flodesk compare?",
-      a: "<p>At 500 contacts, Essentials is $13 and Standard is $20, and Flodesk Email is $46. At 4,000 subscribers Flodesk stays $46. For Mailchimp, check current pricing.</p>",
+      a: "<p>At 500 contacts, Essentials is $13 and Standard is $20, and Flodesk Email is $46. At 4,000 subscribers Flodesk stays $46. Mailchimp Essentials is $75 and Standard is $100.</p>",
     },
     {
       q: "Is Flodesk cheaper than Mailchimp?",
@@ -175,7 +175,7 @@ export const flodeskVsMailchimp: CompareDoc = {
     },
     {
       q: "What is Flodesk's annual price?",
-      a: "<p>Email is $456 a year, shown as $38 a month. Everything is $948 a year, shown as $79 a month. Monthly billing stays $46 and $99. Checked 25 November 2026.</p>",
+      a: "<p>Email is $456 a year, shown as $38 a month. Everything is $948 a year, shown as $79 a month. Monthly billing stays $46 and $99. Checked 7 December 2026.</p>",
     },
     {
       q: "Do Flodesk templates work in Mailchimp?",

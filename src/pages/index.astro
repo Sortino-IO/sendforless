@@ -62,7 +62,7 @@ const description =
                 <span class="sub">Monthly billing, up to 5,000 subscribers</span>
               </div>
             </div>
-            <p class="chart-foot">A month with five weekly sends to 4,000 people is 20,000 emails, before welcome emails and tests. That uses all of Starter. If you send those too, price Growth at $39. Kit and Substack can still be $0 here. Prices checked 25 November 2026.</p>
+            <p class="chart-foot">A month with five weekly sends to 4,000 people is 20,000 emails, before welcome emails and tests. That uses all of Starter. If you send those too, price Growth at $39. Kit and Substack can still be $0 here. Prices checked 7 December 2026.</p>
           </div>
         </div>
       </div>
@@ -72,23 +72,24 @@ const description =
       <div class="wrap">
         <div class="section-head">
           <h2 id="calc-title">Cost calculator</h2>
-          <p>The bars use month-to-month USD list prices. A missing dollar means that vendor does not publish a fixed price for that list size. Those rows are not ranked.</p>
+          <p>The bars use month-to-month USD list prices. A missing dollar means check current pricing for that list size. Those rows are not ranked.</p>
         </div>
         <Calculator />
         <p class="method-note" id="method">
-          Prices checked 25 November 2026. The monthly estimate is subscribers times issues per week times 4.33, so a typical month is included. A month with five send weeks is higher, and MailCheap also counts welcome emails and tests. Short promotions are ignored, including Kit’s introductory price on Creator through 1 December 2026. Sources are on <a href="/how-we-compare/">How we compare prices</a>.
+          Prices checked 7 December 2026. The monthly estimate is subscribers times issues per week times 4.33, so a typical month is included. A month with five send weeks is higher, and MailCheap also counts welcome emails and tests. Short promotions are ignored. Kit's introductory Creator price, listed as ending 1 December 2026, is not on the pricing page. Sources are on <a href="/how-we-compare/">How we compare prices</a>.
         </p>
 
         <CostChart
           title="Monthly cost at 4,000 subscribers, one issue a week"
-          description="Verified month-to-month list prices. Kit and Substack are $0. Mailchimp is omitted because its price above 500 contacts is not a published table."
-          caption="Mailchimp isn't in this chart because it doesn't publish a fixed price above 500 contacts. Standard starts at $20 a month for 500 contacts."
+          description="Verified month-to-month list prices at 4,000 subscribers. Constant Contact is omitted because that contact tier is not a single published dollar."
+          caption="Mailchimp Essentials is $75 and Standard is $100 for 2,501 to 5,000 contacts. Constant Contact still prices that tier from the contact count."
           rows={[
             { label: "Kit Free", value: 0, note: "Broadcasts" },
             { label: "Substack", value: 0, note: "No monthly fee" },
             { label: "MailCheap", value: 19, note: "Starter, if emails fit" },
             { label: "Flodesk", value: 46, note: "Email plan, any list size" },
             { label: "MailerLite", value: 49, note: "Comfort, up to 5,000" },
+            { label: "Mailchimp", value: 75, note: "Essentials, 2,501 to 5,000" },
             { label: "Ghost", value: 75, note: "Publisher, up to 5,000" },
             { label: "beehiiv", value: 109, note: "Lite, up to 5,000" },
           ]}
@@ -155,7 +156,7 @@ const description =
               <tr>
                 <th scope="row">Mailchimp</th>
                 <td data-label="You pay for">Contacts stored, including unsubscribed</td>
-                <td class="num" data-label="This example"><span class="price">Check current pricing</span><span class="price-sub">Standard starts at $20 for 500 contacts</span></td>
+                <td class="num" data-label="This example"><span class="price">$75</span><span class="price-sub">Essentials, 2,501 to 5,000. Standard is $100.</span></td>
                 <td data-label="Free plan">250 contacts and 500 sends a month.</td>
               </tr>
             </tbody>
