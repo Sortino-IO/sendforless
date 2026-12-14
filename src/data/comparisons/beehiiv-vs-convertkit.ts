@@ -1,3 +1,4 @@
+import { kitAnnualAt, kitBand, money } from "../../lib/pricing";
 import { mailcheapHref } from "../../lib/site";
 import type { CompareDoc } from "./types";
 
@@ -13,7 +14,7 @@ export const beehiivVsConvertkit: CompareDoc = {
   chooseA: "You want a publication site, recommendations, and, on Lite, ads and automations, and you accept a subscriber bucket once you pass 2,500.",
   chooseB: "You broadcast to under 10,000 subscribers at $0, or the business is sequences and a creator CRM at Creator's published tiers.",
   priceNoteA: "Lite, up-to-5,000 bucket, $109 a month. Annual effective is $95. Free ended at 2,500.",
-  priceNoteB: "Free, for broadcasts. Creator's price above 3,000 subscribers: check current pricing.",
+  priceNoteB: `Free for broadcasts. Creator, if you need sequences, is ${money(kitBand("creator", 5000).monthly)} a month, the tier that runs up to 5,000. Annual billing at that tier is ${kitAnnualAt("creator", 5000)}.`,
   linkA: { href: "https://www.beehiiv.com/pricing", label: "beehiiv pricing" },
   linkB: { href: "https://kit.com/pricing", label: "Kit pricing" },
   differencesIntro: [
@@ -48,7 +49,7 @@ export const beehiivVsConvertkit: CompareDoc = {
     },
   ],
   pricingIntro: [
-    `At 10,000 subscribers, Kit Free is still $0 for broadcasts and beehiiv Lite is $139 a month, or $119 billed annually ($1,428 a year). At 25,000, Kit Free has ended, so check Creator's current pricing. beehiiv Lite is $199 a month, or $169 annual effective. Creator above 3,000 subscribers is on kit.com/pricing.`,
+    `At 10,000 subscribers, Kit Free is still $0 for broadcasts. Creator is ${money(kitBand("creator", 10000).monthly)} a month if you need sequences. Annual billing at that tier is ${kitAnnualAt("creator", 10000)}. beehiiv Lite is $139 a month, or $119 billed annually ($1,428 a year). At 25,000, Kit Free has ended. Creator is ${money(kitBand("creator", 25000).monthly)} a month. Annual billing at that tier is ${kitAnnualAt("creator", 25000)}. beehiiv Lite is $199 a month, or $169 annual effective.`,
     `beehiiv annual is the yearly total divided by 12. Kit annual is 10 months' price for 12 months, which is a different discount. Compare monthly with monthly, or annual with annual. At 4,000 subscribers, five weekly sends are 4,000 × 5 = 20,000 emails, before welcome emails and tests.`,
   ],
   featuresIntro: [
@@ -60,9 +61,9 @@ export const beehiivVsConvertkit: CompareDoc = {
       rows: [
         { feature: "Free subscribers", a: "2,500", b: "10,000" },
         { feature: "At 2,500, broadcasts", a: "$0 Free. Lite is $79 if you need paid tools", b: "$0 Free" },
-        { feature: "At 5,000", a: "Lite $109 a month", b: "$0 broadcasts. Creator: check current pricing" },
+        { feature: "At 5,000", a: "Lite $109 a month", b: `$0 broadcasts. Creator ${money(kitBand("creator", 5000).monthly)} a month` },
         { feature: "At 10,000", a: "Lite $139 a month", b: "$0, at the free cap" },
-        { feature: "At 25,000", a: "Lite $199 a month", b: "Check current pricing" },
+        { feature: "At 25,000", a: "Lite $199 a month", b: `Creator ${money(kitBand("creator", 25000).monthly)} a month. Free has ended.` },
         { feature: "Send limit", a: "Unlimited", b: "None stated, on any plan" },
       ],
     },
@@ -139,7 +140,7 @@ export const beehiivVsConvertkit: CompareDoc = {
     ],
     cons: [
       "Sequences and visual automations do not run on Free.",
-      "Above 3,000 subscribers, check Creator's current pricing.",
+      `Sequences above 3,000 subscribers use a published Creator tier: ${money(kitBand("creator", 5000).monthly)} a month up to 5,000, ${money(kitBand("creator", 10000).monthly)} up to 10,000, and ${money(kitBand("creator", 25000).monthly)} up to 25,000.`,
       "Paid plans get a larger share of Creator Network recommendations.",
       "Kit's pricing and free-plan articles do not list an ad network.",
     ],
@@ -155,7 +156,7 @@ export const beehiivVsConvertkit: CompareDoc = {
     `Kit's pricing FAQ says paid plans include a migration service for lists and automations. If that is why you would pay Creator, confirm the current terms on Kit's site. Free-to-free moves are a CSV you handle. DNS for a custom domain is a Lite feature on beehiiv and a setup step on whichever Kit plan you use for a custom sending domain. Send a test broadcast before you delete the old account. Neither free plan meters the number of emails in that test the way Mailchimp does. The subscriber cap still applies.`,
   ],
   cheaper: [
-    `Between these two, the cheaper broadcast under 10,000 subscribers is Kit Free at $0, and under 2,500 it is a tie at $0. MailCheap is not cheaper than $0. It becomes the lower paid bill when you are past those caps and you do not need recommendations, ads, or sequences. At 10,000 weekly subscribers, about 43,334 emails, MailCheap Growth is $39 a month and beehiiv Lite is $139. Kit is still $0 until you need Creator. At 10,000 subscribers, check Creator's current pricing.`,
+    `Between these two, the cheaper broadcast under 10,000 subscribers is Kit Free at $0, and under 2,500 it is a tie at $0. MailCheap is not cheaper than $0. It becomes the lower paid bill when you are past those caps and you do not need recommendations, ads, or sequences. At 10,000 weekly subscribers, about 43,334 emails, MailCheap Growth is $39 a month and beehiiv Lite is $139. Kit is still $0 until you need Creator. At 10,000 subscribers, Creator is ${money(kitBand("creator", 10000).monthly)} a month. Annual billing at that tier is ${kitAnnualAt("creator", 10000)}.`,
     `At 4,000 weekly subscribers, Starter is $19. Most lists under 10,000 subscribers can stay on Kit Free until a paid feature has a job. The affiliate link is <a href="${mc}" rel="sponsored nofollow noopener">MailCheap pricing</a>.`,
   ],
   faqs: [
@@ -181,7 +182,7 @@ export const beehiivVsConvertkit: CompareDoc = {
     },
     {
       q: "What happens at 10,000 subscribers on Kit?",
-      a: "<p>You need a paid plan to keep sending. The Creator price at that size was not a fixed figure in the billing article, so check Kit's pricing page. beehiiv Lite at 10,000 subscribers is $139 a month.</p>",
+      a: `<p>At 10,000 subscribers, broadcasts are still $0. Creator is ${money(kitBand("creator", 10000).monthly)} a month if you need sequences. Annual billing at that tier is ${kitAnnualAt("creator", 10000)}. Passing 10,000 requires a paid plan to keep sending. The next published Creator stop is ${money(kitBand("creator", 15000).monthly)} a month at 15,000. beehiiv Lite at 10,000 subscribers is $139 a month.</p>`,
     },
     {
       q: "Does beehiiv charge per email?",

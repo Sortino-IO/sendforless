@@ -29,6 +29,7 @@ related:
 faqs: []
 ---
 
+import { kitBand, money } from "../../lib/pricing";
 import CostChart from "../../components/CostChart.astro";
 
 ## What does newsletter platform pricing include?
@@ -42,7 +43,7 @@ beehiiv, MailCheap, Ghost(Pro), MailerLite, Flodesk, Substack’s 10% fee, Kit�
 <CostChart
   title="Monthly cost at 10,000 subscribers, one issue a week"
   description="Verified month-to-month prices for a weekly newsletter of about 43,300 emails. Kit is still on the free plan for broadcasts. Mailchimp is not charted."
-  caption="Mailchimp’s price at 10,000 contacts is on mailchimp.com/pricing/marketing/. Kit’s Creator price above 3,000 subscribers is on kit.com/pricing."
+  caption={`Mailchimp’s price at 10,000 contacts is on mailchimp.com/pricing/marketing/. Creator at 10,000 subscribers is ${money(kitBand("creator", 10000).monthly)} a month if you need sequences. The bar is the free broadcast.`}
   rows={[
     { label: "Substack", value: 0, note: "No monthly fee" },
     { label: "Kit Free", value: 0, note: "At the 10,000 cap" },
@@ -68,7 +69,7 @@ The [calculator](/#calculator) applies the same rules to a list size you type.
   <a class="card article-card" href="/pricing/convertkit/">
     <p class="kicker">Pricing</p>
     <h3>Kit (formerly ConvertKit) pricing</h3>
-    <p>Free through 10,000 subscribers, Creator from $39, and where the rest of the slider is not a fixed table.</p>
+    <p>Free through 10,000 subscribers, and Creator and Pro monthly tiers through 25,000.</p>
     <span class="arrow">Read the plans</span>
   </a>
   <a class="card article-card" href="/pricing/flodesk/">

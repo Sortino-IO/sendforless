@@ -35,7 +35,7 @@ export const guides: Guide[] = [
     href: "/pricing/convertkit/",
     kicker: "Pricing",
     title: "Kit (formerly ConvertKit) pricing",
-    blurb: "The free plan to 10,000 subscribers, Creator from $39, Pro from $79, and where to check larger lists.",
+    blurb: "The free plan to 10,000 subscribers, Creator and Pro tiers through 25,000, and a check above that.",
   },
   {
     slug: "flodesk-pricing",

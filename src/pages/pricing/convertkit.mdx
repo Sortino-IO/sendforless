@@ -32,13 +32,14 @@ faqs:
   - q: Is Kit the same product as ConvertKit?
     a: "<p>Yes. ConvertKit was renamed Kit. Older tutorials that say ConvertKit are about this app.</p>"
   - q: What does Kit cost in 2026?
-    a: "<p>Free is $0 for up to 10,000 subscribers and includes unlimited broadcasts. Creator is $39 a month up to 1,000 subscribers, $59 up to 3,000, $89 up to 5,000, and $139 up to 10,000. Pro is $79 a month at 1,000 subscribers, $99 up to 3,000, and $139 up to 5,000. Those monthly prices are on kit.com/pricing, checked 7 December 2026. Above 25,000 subscribers, check current pricing.</p>"
+    a: "<p>Free is $0 for up to 10,000 subscribers and includes unlimited broadcasts. Creator monthly prices are $39 up to 1,000 subscribers, $59 up to 3,000, $89 up to 5,000, $119 up to 8,000, $139 up to 10,000, $169 up to 15,000, $189 up to 20,000, and $199 up to 25,000. Pro monthly prices are $79 up to 1,000, $99 up to 3,000, $139 up to 5,000, $169 up to 8,000, $189 up to 10,000, $249 up to 15,000, $269 up to 20,000, and $279 up to 25,000. Annual billing is 12 months for the price of 10, paid up front, which is a different figure from the monthly price. Those monthly prices are on kit.com/pricing, checked 7 December 2026. Above 25,000 subscribers, check current pricing.</p>"
   - q: Does Kit charge per email?
     a: "<p>No. Kit’s pricing page says there is no sending limit on any plan. You pay for subscribers on paid plans, or $0 on Free until 10,000.</p>"
   - q: Is the $20 price the real Creator price?
     a: "<p>No. The list price is $39 a month up to 1,000 subscribers. On 25 November 2026 the pricing page showed $20 for the first three months, with that offer ending 1 December 2026. On 7 December 2026 the pricing page shows $39, and kit.com/promotions says the latest offer has ended.</p>"
 ---
 
+import { kitAnnualAt, kitBand, kitLadderFrom, money } from "../../lib/pricing";
 import { mailcheapHref } from "../../lib/site";
 import Shot from "../../components/Shot.astro";
 
@@ -57,26 +58,29 @@ import Shot from "../../components/Shot.astro";
 
 ## What does ConvertKit pricing include on Free, Creator, and Pro?
 
-ConvertKit pricing above the published Creator examples is on Kit's own slider. Both Creator figures that Kit's help states in writing are below.
+The stops below are the Creator and Pro prices Kit publishes through 25,000 subscribers. A list between two stops pays the next stop up. Above 25,000 subscribers, check current pricing.
 
 **Free** is the plan for broadcasts. Kit’s help article lists unlimited forms and landing pages, tagging, segmentation, API access, A/B tests on broadcasts, and five recommendation slots. Paid recommendations and earning from them need a paid plan. You can turn recommendations off.
 
 **Creator** adds visual automations, email sequences, rules, and RSS. It also removes Kit branding and adds a second user. The price scales with confirmed subscribers. Kit bills active confirmed subscribers, not emails sent. When you pass a tier, Kit’s help says the account moves up automatically. A downgrade to a lower tier is something you start from billing settings.
 
-**Pro** adds reporting by provider, subscriber scoring, Facebook audience sync, collaborative editing, a referral program, and unlimited users. On the pricing page checked 7 December 2026, Pro is $79 a month up to 1,000 subscribers, $99 up to 3,000, and $139 up to 5,000. [Check current pricing](https://kit.com/pricing) above the tiers in the table.
+**Pro** adds reporting by provider, subscriber scoring, Facebook audience sync, collaborative editing, a referral program, and unlimited users. On the pricing page checked 7 December 2026, Pro is $79 a month up to 1,000 subscribers, $99 up to 3,000, and $139 up to 5,000. Further published Pro stops, still monthly, are {kitLadderFrom("pro", 5000)}. Above 25,000 subscribers, [check current pricing](https://kit.com/pricing).
 
 Kit’s pricing FAQ says the Creator and Pro trial is 14 days and does not require a card. A refund is available within 30 days of the first payment, according to the billing help. Neither the trial nor the refund is a reason to pick the product. The renewal price is the one to budget.
 
 ## Where the bill changes
 
-Kit publishes these figures in writing. Other list sizes are on Kit’s pricing page.
+These are the monthly stops through 25,000 subscribers. Annual billing is 12 months for the price of 10, paid up front. That yearly charge is not the monthly price times 12.
 
 | Subscribers, up to | Published price | Source |
 | --- | --- | --- |
 | 1,000 | Creator $39/mo. Pro $79/mo. | Pricing page, 7 December 2026, and billing help for the $39 tier |
 | 3,000 | Creator $59/mo. Pro $99/mo. | Billing help for the $59 Creator example. Pro from the pricing page. |
 | 5,000 | Creator $89/mo. Pro $139/mo. | Pricing page, 7 December 2026 |
+| 8,000 | Creator {money(kitBand("creator", 8000).monthly)}/mo. Pro {money(kitBand("pro", 8000).monthly)}/mo. | Pricing page, 7 December 2026 |
 | 10,000 | $0 on Free for broadcasts. Creator $139/mo. Pro $189/mo. | Free-plan help, updated 23 September 2026. Paid tiers from the pricing page. |
+| 15,000 | Creator {money(kitBand("creator", 15000).monthly)}/mo. Pro {money(kitBand("pro", 15000).monthly)}/mo. Free has ended. | Pricing page, 7 December 2026 |
+| 20,000 | Creator {money(kitBand("creator", 20000).monthly)}/mo. Pro {money(kitBand("pro", 20000).monthly)}/mo. Free has ended. | Pricing page, 7 December 2026 |
 | 25,000 | Creator $199/mo. Pro $279/mo. Free has ended. | Pricing page, 7 December 2026 |
 
 Free still covers 4,000 and 10,000 subscribers if you only broadcast. The paid price matters when you publish a sequence, or when the list passes 10,000 and Free stops sending.
@@ -90,11 +94,11 @@ Month-to-month prices, 7 December 2026. Kit paid cells are only the ones in the 
 | Subscribers | Kit, broadcasts | MailCheap, weekly | beehiiv |
 | --- | --- | --- | --- |
 | 1,000 | $0, or $39 Creator if you need sequences | $19 Starter (about 4,300 emails) | $0 Free, or $59 Lite |
-| 4,000 | $0, or $89 Creator if you need sequences | $19 Starter | $109 Lite |
+| 4,000 | $0, or Creator $89 at 5,000 if you need sequences | $19 Starter | $109 Lite |
 | 10,000 | $0 at the cap, or $139 Creator | $39 Growth (about 43,300 emails) | $139 Lite |
 | 25,000 | Creator $199. Free has ended. | $79 Pro (about 108,300 emails) | $199 Lite |
 
-Under 10,000 subscribers, Kit Free is the lower price for a broadcast. MailCheap at $19 does not replace it. Past 10,000, a weekly sender who does not use sequences can compare Growth or Pro on MailCheap with the Creator tier on Kit’s page that day. MailCheap does not include Kit’s visual sequences, Creator Network, or commerce.
+Under 10,000 subscribers, Kit Free is the lower price for a broadcast. MailCheap at $19 does not replace it. Past 10,000, a weekly sender who does not use sequences can compare MailCheap Growth or Pro with Creator. At 25,000 subscribers that monthly price is {money(kitBand("creator", 25000).monthly)}. Annual billing at that tier is {kitAnnualAt("creator", 25000)}. MailCheap does not include Kit’s visual sequences, Creator Network, or commerce.
 
 If those are why you pay Kit, a cheaper sender is a different product. The roundup is [Kit alternatives](/alternatives/convertkit/). The head-to-head with Mailchimp is [Kit vs Mailchimp](/compare/convertkit-vs-mailchimp/). The head-to-head with beehiiv is [beehiiv vs Kit](/compare/beehiiv-vs-convertkit/).
 
