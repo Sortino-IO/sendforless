@@ -27,7 +27,7 @@ Citation links to MailCheap help pages do not add the parameter.
 
 ## Prices
 
-List prices are documented in `src/lib/pricing.ts` and on [How we test](https://sendforless.com/how-we-test/). Mailchimp mid-tier amounts are placeholders. Kit Creator bands above the published $39 starting price are a slider capture and are labeled.
+List prices are documented in `src/lib/pricing.ts` and on [How we test](https://sendforless.com/how-we-test/). Mailchimp mid-tier amounts are placeholders. Kit Creator and Pro tiers through 25,000 subscribers are the published stops in `src/lib/pricing.ts`. Above 25,000, the calculator says to check current pricing.
 
 ## Editorial address
 

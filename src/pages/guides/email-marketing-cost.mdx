@@ -47,11 +47,12 @@ faqs:
   - q: What is an email marketing subscription, as a bill?
     a: "<p>It is the fee you pay the software company, monthly or annually. It is not the fee a reader pays you. Reader payments are a different invoice, covered on the monetization guide. Keep both amounts in different columns.</p>"
   - q: Why do some rows say to check current pricing?
-    a: "<p>Mailchimp publishes a monthly dollar for each contact band on its pricing page. Kit's pricing page lists Creator tiers above the $39 and $59 examples in the billing help, including $89 up to 5,000 subscribers.</p>"
+    a: "<p>Mailchimp publishes a monthly dollar for each contact band on its pricing page. Kit Creator is $89 a month up to 5,000 subscribers and $139 a month up to 10,000. Above 25,000 subscribers on Kit, check current pricing.</p>"
   - q: Are annual prices the monthly price times twelve?
     a: "<p>No. Vendors that offer an annual term charge less than twelve monthly invoices, and they charge it up front. MailCheap's year costs 10 months. MailerLite's year is 10% off. beehiiv, Ghost, and Flodesk publish their own yearly totals. Use the yearly total when you pay yearly. Use the monthly rate when you pay monthly.</p>"
 ---
 
+import { kitAnnualAt, kitBand, money } from "../../lib/pricing";
 import { mailcheapHref } from "../../lib/site";
 import Calculator from "../../components/Calculator.astro";
 
@@ -72,7 +73,7 @@ The picture at 1,000 subscribers and one issue a week, about 4,300 emails, is th
 
 <div class="table-wrap">
   <table>
-    <caption>Month-to-month platform bill for 1,000 subscribers and one issue a week. Annual prices are in the next section, not in this column. Checked 7 December 2026, except Mailchimp and Kit Pro, dated in the notes.</caption>
+    <caption>Month-to-month platform bill for 1,000 subscribers and one issue a week. Annual prices are in the next section, not in this column. Checked 7 December 2026, except Mailchimp, dated in the notes.</caption>
     <thead>
       <tr>
         <th scope="col">Platform</th>
@@ -154,8 +155,8 @@ The rows at 1,000, 5,000, and 10,000 assume one issue a week. Daily is in the ne
       <tr>
         <th scope="row">Kit Creator, if you need sequences</th>
         <td>$39</td>
-        <td>Check current pricing</td>
-        <td>Check current pricing</td>
+        <td>{money(kitBand("creator", 5000).monthly)}</td>
+        <td>{money(kitBand("creator", 10000).monthly)}</td>
       </tr>
       <tr>
         <th scope="row"><a href="/pricing/beehiiv/">beehiiv</a></th>
@@ -205,7 +206,7 @@ The rows at 1,000, 5,000, and 10,000 assume one issue a week. Daily is in the ne
 
 At 5,000 subscribers a weekly letter is about 21,700 emails. MailCheap Starter includes 20,000, so the weekly row is Growth at $39, not Starter at $19. beehiiv Free has ended at 2,500, so the row is Lite at the up-to-5,000-subscriber tier, $109 a month. Kit Free still covers broadcasts. Ghost Starter has ended at 1,000 members, so the row is Publisher at $75 a month. Flodesk Email is still $46, because the paid price does not move with the list.
 
-At 10,000 subscribers a weekly letter is about 43,300 emails. Kit Free is at its cap and still $0 for broadcasts. The next subscriber forces a paid Kit plan, and the Creator price for that list is on [kit.com/pricing](https://kit.com/pricing). MailCheap Growth includes 75,000 emails, so $39 still fits the weekly estimate. MailerLite Comfort is $89. Ghost Publisher is $105. beehiiv Lite is $139. Flodesk Email is $46. Substack's platform fee is still $0 until readers pay.
+At 10,000 subscribers a weekly letter is about 43,300 emails. Kit Free is at its cap and still $0 for broadcasts. The next subscriber forces a paid Kit plan. The next published Creator stop is {money(kitBand("creator", 15000).monthly)} a month at 15,000 subscribers. MailCheap Growth includes 75,000 emails, so $39 still fits the weekly estimate. MailerLite Comfort is $89. Ghost Publisher is $105. beehiiv Lite is $139. Flodesk Email is $46. Substack's platform fee is still $0 until readers pay.
 
 Annual prices, paid up front, for the same weekly list. Do not read the "per month" figure as the amount withdrawn every month.
 
@@ -224,8 +225,8 @@ Annual prices, paid up front, for the same weekly list. Do not read the "per mon
       <tr>
         <th scope="row">Kit Creator, 12 months for the price of 10</th>
         <td>$390 for the year ($32.50 a month) at the $39 tier</td>
-        <td>Check current pricing</td>
-        <td>Check current pricing</td>
+        <td>{kitAnnualAt("creator", 5000)} at the {money(kitBand("creator", 5000).monthly)} tier</td>
+        <td>{kitAnnualAt("creator", 10000)} at the {money(kitBand("creator", 10000).monthly)} tier</td>
       </tr>
       <tr>
         <th scope="row">beehiiv Lite</th>
@@ -332,7 +333,7 @@ Twice a week sits between those columns. At 1,000 subscribers it is about 8,700 
 
 These eight products use four pricing models. The model tells you which number will move next year. These are monthly list prices unless the sentence says the charge is annual.
 
-**Per subscriber, or per member.** beehiiv Lite and Pro, Ghost Publisher, MailerLite, and Kit's paid plans move when the list moves into a higher subscriber tier. You do not pay more for a second issue. You do pay more when the list grows, even if you send less often. Kit bills confirmed subscribers. The billing help, checked 7 December 2026, uses $39 a month as the Creator price up to 1,000 subscribers and $59 a month as the Creator price up to 3,000. Annual Creator is 12 months for the price of 10, so the $39 tier is $390 for the year. Pro was $79 a month at 1,000 subscribers on [kit.com/pricing](https://kit.com/pricing) on 7 December 2026. Above 1,000 subscribers, check current pricing on Kit.
+**Per subscriber, or per member.** beehiiv Lite and Pro, Ghost Publisher, MailerLite, and Kit's paid plans move when the list moves into a higher subscriber tier. You do not pay more for a second issue. You do pay more when the list grows, even if you send less often. Kit bills confirmed subscribers. The billing help, checked 7 December 2026, uses $39 a month as the Creator price up to 1,000 subscribers and $59 a month as the Creator price up to 3,000. Annual Creator is 12 months for the price of 10, so the $39 tier is $390 for the year. Pro was $79 a month at 1,000 subscribers on [kit.com/pricing](https://kit.com/pricing) on 7 December 2026. Creator at 5,000 subscribers is {money(kitBand("creator", 5000).monthly)} a month, and at 10,000 it is {money(kitBand("creator", 10000).monthly)} a month. Pro at those stops is {money(kitBand("pro", 5000).monthly)} a month and {money(kitBand("pro", 10000).monthly)} a month. Above 25,000 subscribers, check current pricing on Kit.
 
 **Per email, with a subscriber cap.** MailCheap Starter is $19 for 20,000 emails and up to 10,000 subscribers. Growth is $39 for 75,000 emails and 40,000 subscribers. Pro is $79 for 200,000 emails and 100,000 subscribers. Scale is $149 for 500,000 emails and 250,000 subscribers. A larger list on a quiet cadence can stay on a small plan. A small list on a daily cadence cannot.
 

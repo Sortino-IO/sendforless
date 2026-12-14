@@ -43,6 +43,7 @@ faqs:
     a: "<p>4,000 people sit in the up-to-5,000-subscriber tier. Lite is $109 a month, or $1,140 a year (about $95 a month). Pro in that bucket is $199 a month, or $2,028 a year (about $169 a month). Free has already ended at 2,500.</p>"
 ---
 
+import { kitBand, money } from "../../lib/pricing";
 import { mailcheapHref } from "../../lib/site";
 import Shot from "../../components/Shot.astro";
 
@@ -195,7 +196,7 @@ One issue a week, month-to-month, 7 December 2026.
 | 1,000 | $0 Free, or $59 if you need Lite | $0 Free, or $39 Creator for sequences | $19 Starter | $18 Starter, no paid members |
 | 4,000 | $109 | $0 for broadcasts | $19 Starter. A month with five weekly sends is 20,000 emails, the whole allowance, before welcomes. | $75 Publisher |
 | 10,000 | $139 | $0 at the free cap | $39 Growth | $105 Publisher |
-| 25,000 | $199 | Check current pricing | $79 Pro | $169 Publisher |
+| 25,000 | $199 | Creator {money(kitBand("creator", 25000).monthly)} a month. Free has ended. | $79 Pro | $169 Publisher |
 
 Over a year of monthly billing, a 4,000-person weekly letter is $1,308 on beehiiv Lite if you need Lite’s features. It is $228 on MailCheap Starter if the issues are the only mail and a five-issue month does not also include welcomes and tests. It is $0 on Kit Free or Substack if you never enable the paid features those $0 plans withhold.
 

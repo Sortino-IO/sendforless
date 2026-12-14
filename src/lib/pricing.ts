@@ -69,6 +69,8 @@ export const BEEHIIV_PRO: Band[] = [
  * Creator monthly list prices from kit.com/pricing, through the 25,000-subscriber
  * tier. The billing help states the $39 and $59 examples. Higher tiers are the
  * pricing page's own tier list. Annual billing is 12 months for the price of 10.
+ * Re-checked 14 December 2026. Stops through 25,000 subscribers matched, including
+ * Pro at 8,000, 15,000, and 20,000. Stops above 25,000 are not quoted.
  */
 export const KIT_CREATOR_KNOWN = [
   { max: 1000, monthly: 39 },
@@ -92,6 +94,44 @@ export const KIT_PRO_KNOWN = [
   { max: 20000, monthly: 269 },
   { max: 25000, monthly: 279 },
 ] as const;
+
+type KitPlan = "creator" | "pro";
+
+function kitBands(plan: KitPlan) {
+  return plan === "creator" ? KIT_CREATOR_KNOWN : KIT_PRO_KNOWN;
+}
+
+/** Exact published stop. Throws when `max` is not a tier ceiling. */
+export function kitBand(plan: KitPlan, max: number) {
+  const band = kitBands(plan).find((row) => row.max === max);
+  if (!band) throw new Error(`No published Kit ${plan} tier at ${max.toLocaleString("en-US")} subscribers`);
+  return band;
+}
+
+/**
+ * Annual billing is 12 months for the price of 10.
+ * `year` is the amount charged up front. `effectiveMonthly` is that charge divided by 12.
+ */
+export function kitAnnualCharge(monthly: number): { year: number; effectiveMonthly: number } {
+  const year = monthly * 10;
+  const effectiveMonthly = Math.round((year / 12) * 100) / 100;
+  return { year, effectiveMonthly };
+}
+
+/** Yearly charge, then the effective monthly rate in parentheses. */
+export function kitAnnualAt(plan: KitPlan, max: number): string {
+  const band = kitBand(plan, max);
+  const { year, effectiveMonthly } = kitAnnualCharge(band.monthly);
+  return `${money(year)} for the year (${money(effectiveMonthly)} a month)`;
+}
+
+/** Monthly stops strictly above `minExclusive`, as "$89 up to 5,000, $139 up to 10,000". */
+export function kitLadderFrom(plan: KitPlan, minExclusive: number): string {
+  return kitBands(plan)
+    .filter((row) => row.max > minExclusive)
+    .map((row) => `${money(row.monthly)} up to ${row.max.toLocaleString("en-US")}`)
+    .join(", ");
+}
 
 /**
  * Mailchimp monthly list prices from the marketing pricing page contact selector.

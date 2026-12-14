@@ -1,3 +1,4 @@
+import { kitAnnualCharge, kitBand, kitLadderFrom, money } from "../../lib/pricing";
 import { mailcheapHref } from "../../lib/site";
 import type { CompareDoc } from "./types";
 
@@ -12,7 +13,7 @@ export const convertkitVsMailchimp: CompareDoc = {
   cheaperToggle: true,
   chooseA: "You broadcast to fewer than 10,000 subscribers, or you need sequences and you can pay Creator at a tier Kit actually publishes.",
   chooseB: "The account is a store audience or a set of journeys, and you have checked the contact tier instead of stopping at the $20 starting price.",
-  priceNoteA: "Free, for broadcasts. Creator above 3,000 subscribers: check current pricing. Pro at 1,000 is $79 a month.",
+  priceNoteA: `Free, for broadcasts. Creator at 4,000 subscribers is ${money(kitBand("creator", 5000).monthly)} a month, the tier that runs up to 5,000. Pro at 1,000 is ${money(kitBand("pro", 1000).monthly)} a month.`,
   priceNoteB: "Past 500 contacts. Essentials starts at $13 and Standard at $20 for up to 500 contacts only.",
   linkA: { href: "https://kit.com/pricing", label: "Kit pricing" },
   linkB: { href: "https://mailchimp.com/pricing/marketing/", label: "Mailchimp pricing" },
@@ -33,8 +34,8 @@ export const convertkitVsMailchimp: CompareDoc = {
     },
     {
       topic: "Sequences at 4,000 subscribers",
-      favors: "Check Kit before you assume",
-      why: "Broadcasts are still $0. Creator's list price above 3,000 subscribers is not a fixed row in the billing article. Mailchimp is also check current pricing.",
+      favors: "Kit, on a known price",
+      why: `Broadcasts are still $0. Creator at 4,000 subscribers is ${money(kitBand("creator", 5000).monthly)} a month, the tier that runs up to 5,000. Mailchimp is also check current pricing.`,
     },
     {
       topic: "Sends",
@@ -64,7 +65,7 @@ export const convertkitVsMailchimp: CompareDoc = {
         { feature: "Next known paid tier", a: "Creator $59 up to 3,000", b: "Standard $20 up to 500, then check current pricing" },
         { feature: "Pro at 1,000", a: "$79 a month", b: "No equivalent published here" },
         { feature: "Annual", a: "12 months for the price of 10", b: "Check current pricing above 500" },
-        { feature: "Above 10,000 subscribers", a: "Paid plan required to keep sending", b: "Check current pricing" },
+        { feature: "Above 10,000 subscribers", a: `Paid plan required to keep sending. Creator is ${money(kitBand("creator", 15000).monthly)} a month at 15,000.`, b: "Check current pricing" },
       ],
     },
     {
@@ -118,7 +119,7 @@ export const convertkitVsMailchimp: CompareDoc = {
     ],
     cons: [
       "Sequences, visual automations, rules, and RSS need a paid plan.",
-      "Above 3,000 subscribers, check Creator's current pricing.",
+      `Sequences above 3,000 subscribers use a published Creator tier: ${money(kitBand("creator", 5000).monthly)} a month up to 5,000, ${money(kitBand("creator", 10000).monthly)} up to 10,000, and ${money(kitBand("creator", 25000).monthly)} up to 25,000.`,
       "Paid plans get more of the Creator Network. Free gets five editable slots and a smaller share.",
       "Past 10,000 subscribers, sending stops until you pay.",
     ],
@@ -138,7 +139,7 @@ export const convertkitVsMailchimp: CompareDoc = {
     ],
   },
   who: [
-    `Choose Kit Free when the Mailchimp account is a weekly or irregular broadcast, the confirmed list is under 10,000, and you can send the welcome email as a broadcast for now. The price difference versus Mailchimp is the whole Mailchimp invoice, because Kit's side is $0. Choose Creator when you can name the sequence: a course, a trial of a product, a branch on a tag. At 1,000 subscribers that is $39 a month. At 4,000, Creator is $89 a month if you need the sequence, and broadcasts stay at $0 until you do.`,
+    `Choose Kit Free when the Mailchimp account is a weekly or irregular broadcast, the confirmed list is under 10,000, and you can send the welcome email as a broadcast for now. The price difference versus Mailchimp is the whole Mailchimp invoice, because Kit's side is $0. Choose Creator when you can name the sequence: a course, a trial of a product, a branch on a tag. At 1,000 subscribers that is $39 a month. At 4,000, Creator is $89 a month, the tier that runs up to 5,000, if you need the sequence, and broadcasts stay at $0 until you do.`,
     `Choose Mailchimp when journeys are tied to purchases, you sync ad audiences, or several people already work in that account with the seats Standard includes (5, with author and viewer roles). Get the contact-tier price with unsubscribed people still counted, then decide. If that quote is high and you still need sequences, Creator may cost less. If you do not need sequences, Kit Free costs nothing.`,
     `Choose MailCheap only after Kit Free no longer fits, or when you are past 10,000 and you do not want Creator. Growth is $39 at 10,000 weekly subscribers (about 43,334 emails). That is a send. It is not the Creator Network and it is not a visual sequence product in the Kit sense. MailCheap does document automations. Read them on mailcheap.ai before you call the products the same.`,
   ],
@@ -149,7 +150,7 @@ export const convertkitVsMailchimp: CompareDoc = {
     `Add the new platform's DNS records for the sending domain. Send a test. Kit has no send cap to trip on the first issue. Mailchimp will count every test toward the monthly allowance, and Free will also hit the daily cap of 250. Do not test a 4,000-person list from Mailchimp Free.`,
   ],
   cheaper: [
-    `Under 10,000 subscribers, Kit Free is already $0 for broadcasts. MailCheap at $19 is not cheaper than $0. MailCheap becomes the lower price when you pass 10,000, or when you do not want to pay Creator's price for sequences and you only need to send. At 25,000 weekly subscribers the email estimate is about 108,334. MailCheap Pro is $79 a month for 200,000 emails. At that size, check Creator's current pricing on Kit's page. Compare those two numbers on the vendors' pages. The affiliate link is <a href="${mc}" rel="sponsored nofollow noopener">MailCheap pricing</a>.`,
+    `Under 10,000 subscribers, Kit Free is already $0 for broadcasts. MailCheap at $19 is not cheaper than $0. MailCheap becomes the lower price when you pass 10,000, or when you do not want to pay Creator's price for sequences and you only need to send. At 25,000 weekly subscribers the email estimate is about 108,334. MailCheap Pro is $79 a month for 200,000 emails. At that size, Creator is ${money(kitBand("creator", 25000).monthly)} a month. The annual charge is ${money(kitAnnualCharge(kitBand("creator", 25000).monthly).year)} for the year (${money(kitAnnualCharge(kitBand("creator", 25000).monthly).effectiveMonthly)} a month). The affiliate link is <a href="${mc}" rel="sponsored nofollow noopener">MailCheap pricing</a>.`,
   ],
   faqs: [
     {
@@ -166,7 +167,7 @@ export const convertkitVsMailchimp: CompareDoc = {
     },
     {
       q: "How much is Kit Creator?",
-      a: "<p>$39 a month up to 1,000 subscribers, and $59 a month up to 3,000 in Kit's billing help. Annual billing is 12 months for the price of 10 ($390 and $590 a year). Creator is $89 a month up to 5,000 and $139 up to 10,000. Pro is $79 a month at 1,000 subscribers, $99 up to 3,000, and $139 up to 5,000.</p>",
+      a: `<p>$39 a month up to 1,000 subscribers, and $59 a month up to 3,000 in Kit's billing help. Annual billing is 12 months for the price of 10 ($390 and $590 a year). On the pricing page, Creator continues at ${kitLadderFrom("creator", 3000)}. Pro monthly prices are ${kitLadderFrom("pro", 0)}. Above 25,000 subscribers, check current pricing.</p>`,
     },
     {
       q: "Does Kit Free include sequences?",

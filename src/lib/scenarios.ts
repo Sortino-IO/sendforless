@@ -74,12 +74,26 @@ export function scenarioCell(platform: string, subs: number): ScenarioCell {
           annual: "$0 Free. Creator annual: Check current pricing",
         };
       }
+      if (creator.max !== subs) {
+        const ceiling = creator.max.toLocaleString("en-US");
+        return {
+          monthly: `$0 Free. Creator ${money(creator.monthly)} at ${ceiling}`,
+          annual: `$0 Free. Creator ${money(tenMonths(creator.monthly))} at ${ceiling}`,
+        };
+      }
       return {
         monthly: `$0 Free. Creator ${money(creator.monthly)}`,
         annual: `$0 Free. Creator ${money(tenMonths(creator.monthly))}`,
       };
     }
     if (!creator) return { monthly: "Check current pricing", annual: "Check current pricing" };
+    if (creator.max !== subs) {
+      const ceiling = creator.max.toLocaleString("en-US");
+      return {
+        monthly: `Creator ${money(creator.monthly)} at ${ceiling}`,
+        annual: `Creator ${money(tenMonths(creator.monthly))} at ${ceiling}`,
+      };
+    }
     return {
       monthly: `${money(creator.monthly)} Creator`,
       annual: `${money(tenMonths(creator.monthly))} Creator`,

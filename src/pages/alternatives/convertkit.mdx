@@ -28,9 +28,10 @@ faqs:
   - q: Is Kit the same as ConvertKit?
     a: "<p>Yes. The product was renamed. Older tutorials are about this app.</p>"
   - q: What is cheaper than Kit after 10,000 subscribers?
-    a: "<p>For a weekly broadcast, MailCheap Growth is $39 a month at 10,000 subscribers (about 43,300 emails) and Pro is $79 at 25,000 (about 108,300 emails). Those prices buy a send. They do not buy Kit’s sequences or Creator Network. If those are why you pay, a cheaper sender is not a substitute. Kit’s Creator price above 3,000 subscribers is on kit.com/pricing.</p>"
+    a: "<p>For a weekly broadcast, MailCheap Growth is $39 a month at 10,000 subscribers (about 43,300 emails) and Pro is $79 at 25,000 (about 108,300 emails). Those prices buy a send. They do not buy Kit’s sequences or Creator Network. If those are why you pay, a cheaper sender is not a substitute. At 10,000 subscribers, Creator is $139 a month if you need sequences, and broadcasts are still $0. At 25,000 subscribers, Creator is $199 a month and Free has ended. Above 25,000 subscribers, check current pricing.</p>"
 ---
 
+import { kitLadderFrom } from "../../lib/pricing";
 import { mailcheapHref } from "../../lib/site";
 import Shot from "../../components/Shot.astro";
 
@@ -51,9 +52,10 @@ import Shot from "../../components/Shot.astro";
 The full notes are [Kit pricing](/pricing/convertkit/). Short version, 7 December 2026:
 
 - Free: $0, up to 10,000 subscribers, unlimited broadcasts. Sequences need a paid plan.
-- Creator: $39 a month up to 1,000 subscribers. Kit’s billing help uses $59 a month for the up-to-3,000 tier.
-- Pro: $79 a month at 1,000 subscribers on the pricing page.
-- Above those stops: [check current pricing](https://kit.com/pricing).
+- Creator, monthly: {kitLadderFrom("creator", 0)}. The $39 and $59 stops are also the billing help’s examples.
+- Pro, monthly: {kitLadderFrom("pro", 0)}.
+- Annual billing is 12 months for the price of 10, paid up front. It is not the monthly price times 12.
+- Above 25,000 subscribers: [check current pricing](https://kit.com/pricing).
 
 ## Which ConvertKit alternative fits?
 
