@@ -1,0 +1,50 @@
+{
+  "sourceUrl": "https://mailcheap.ai/pricing",
+  "helpUrl": "https://mailcheap.ai/help/plans",
+  "checkedIso": "2026-12-27",
+  "yearlyMonthsPaid": 10,
+  "plans": [
+    {
+      "name": "Starter",
+      "emails": 20000,
+      "subs": 10000,
+      "monthly": 19,
+      "yearly": 190
+    },
+    {
+      "name": "Growth",
+      "emails": 75000,
+      "subs": 40000,
+      "monthly": 39,
+      "yearly": 390
+    },
+    {
+      "name": "Pro",
+      "emails": 200000,
+      "subs": 100000,
+      "monthly": 79,
+      "yearly": 790
+    },
+    {
+      "name": "Scale",
+      "emails": 500000,
+      "subs": 250000,
+      "monthly": 149,
+      "yearly": 1490
+    },
+    {
+      "name": "Max",
+      "emails": 2000000,
+      "subs": 1000000,
+      "monthly": 349,
+      "yearly": 3490
+    },
+    {
+      "name": "Ultra",
+      "emails": 5000000,
+      "subs": 2500000,
+      "monthly": 799,
+      "yearly": 7990
+    }
+  ]
+}

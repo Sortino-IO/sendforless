@@ -1,0 +1,70 @@
+name: Update MailCheap prices
+
+on:
+  schedule:
+    # Daily at 06:15 UTC. Pricing pages change rarely, but the checked date
+    # should stay current without a person opening the vendor site.
+    - cron: "15 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Fetch, parse, and validate official MailCheap prices
+        id: refresh
+        continue-on-error: true
+        run: node scripts/update-mailcheap-pricing.mjs
+
+      - name: Commit valid price data
+        if: steps.refresh.outcome == 'success'
+        run: |
+          if git diff --quiet -- src/data/mailcheap-pricing.json src/pages/pricing/mailcheap.mdx src/pages/reviews/mailcheap.mdx src/pages/compare/mailcheap-vs-beehiiv.mdx src/pages/compare/mailcheap-vs-mailchimp.mdx; then
+            echo "No file changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/mailcheap-pricing.json src/pages/pricing/mailcheap.mdx src/pages/reviews/mailcheap.mdx src/pages/compare/mailcheap-vs-beehiiv.mdx src/pages/compare/mailcheap-vs-mailchimp.mdx
+          git commit -m "Refresh MailCheap prices from the official pricing pages."
+          git push origin HEAD:main
+
+      - name: Open an issue when the refresh fails
+        if: steps.refresh.outcome != 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="MailCheap price update failed"
+          existing=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')
+          body=$(cat <<'EOF'
+          The scheduled MailCheap price refresh failed. Live pages still use the last known values in `src/data/mailcheap-pricing.json`.
+
+          Check the workflow run for the fetch, parse, or validation error. Common causes: the official table markup changed, a plan was added or removed, a price moved by more than 50 percent, or mailcheap.ai did not return the pricing page.
+
+          Do not edit the live prices by hand unless the official pages have been checked.
+          EOF
+          )
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi
+          exit 1
+
+      - name: Fail the job when the refresh failed
+        if: steps.refresh.outcome != 'success'
+        run: exit 1

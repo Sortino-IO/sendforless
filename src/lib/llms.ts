@@ -24,6 +24,7 @@ export const LLMS_SECTIONS: { heading: string; slugs: string[] }[] = [
       "pricing/flodesk",
       "pricing/mailerlite",
       "pricing/mailchimp",
+      "pricing/mailcheap",
       "pricing/ghost",
       "pricing/substack",
     ],

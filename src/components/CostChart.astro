@@ -9,8 +9,9 @@ interface Props {
   description: string;
   rows: Row[];
   caption?: string;
+  rowHeader?: string;
 }
-const { title, description, rows, caption } = Astro.props;
+const { title, description, rows, caption, rowHeader = "Platform" } = Astro.props;
 const uid = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 const max = Math.max(1, ...rows.map((row) => row.value));
 const colors = ["#8B7CFF", "#22D3EE", "#34D399", "#F5A524", "#C4B5FD", "#67E8F9", "#A7F3D0"];
@@ -47,7 +48,7 @@ function money(n: number) {
     <caption>{title}. {description}</caption>
     <thead>
       <tr>
-        <th scope="col">Platform</th>
+        <th scope="col">{rowHeader}</th>
         <th scope="col">Monthly price</th>
         {rows.some((row) => row.note) && <th scope="col">Note</th>}
       </tr>

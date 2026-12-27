@@ -13,6 +13,7 @@ const pricing: Item[] = [
   { href: "/pricing/flodesk/", label: "Flodesk pricing", note: "Email and Everything, any list size" },
   { href: "/pricing/ghost/", label: "Ghost pricing", note: "Starter, Publisher, and Business" },
   { href: "/pricing/mailchimp/", label: "Mailchimp pricing", note: "Free, Essentials, Standard, Premium" },
+  { href: "/pricing/mailcheap/", label: "MailCheap pricing", note: "Plans by emails and subscribers" },
   { href: "/pricing/mailerlite/", label: "MailerLite pricing", note: "Free, Comfort, and Power" },
   { href: "/pricing/substack/", label: "Substack pricing", note: "The 10% fee and the $0 plan" },
 ];
@@ -79,10 +80,16 @@ const related: Record<string, Item[]> = {
     { href: "/compare/beehiiv-vs-substack/", label: "beehiiv vs Substack", note: "The 10% fee against Lite" },
     { href: "/compare/mailcheap-vs-beehiiv/", label: "MailCheap vs beehiiv", note: "Switching from beehiiv" },
   ],
+  "/pricing/mailcheap/": [
+    { href: "/reviews/mailcheap/", label: "MailCheap review", note: "Who the pay-per-email plans fit" },
+    { href: "/compare/mailcheap-vs-beehiiv/", label: "MailCheap vs beehiiv", note: "A counted send against Lite" },
+    { href: "/compare/mailcheap-vs-mailchimp/", label: "MailCheap vs Mailchimp", note: "Email caps against contact tiers" },
+  ],
   "/reviews/mailcheap/": [
+    { href: "/pricing/mailcheap/", label: "MailCheap pricing", note: "Monthly and yearly plan prices" },
     { href: "/compare/mailcheap-vs-beehiiv/", label: "MailCheap vs beehiiv", note: "Starter against Lite" },
+    { href: "/compare/mailcheap-vs-mailchimp/", label: "MailCheap vs Mailchimp", note: "Email caps against contact tiers" },
     { href: "/alternatives/beehiiv/", label: "beehiiv alternatives", note: "When Lite is the wrong bill" },
-    { href: "/pricing/beehiiv/", label: "beehiiv pricing", note: "The buckets MailCheap is priced against" },
   ],
   "/reviews/mailerlite/": [
     { href: "/pricing/mailerlite/", label: "MailerLite pricing", note: "Every Comfort and Power tier" },

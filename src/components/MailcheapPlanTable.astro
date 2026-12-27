@@ -1,0 +1,42 @@
+---
+import { MAILCHEAP, MAILCHEAP_CHECKED_LABEL, MAILCHEAP_SOURCE_URL, money } from "../lib/pricing";
+
+interface Props {
+  caption?: string;
+}
+
+const { caption = `MailCheap hosted plans, USD, checked ${MAILCHEAP_CHECKED_LABEL}` } = Astro.props;
+
+function count(n: number) {
+  return n.toLocaleString("en-US");
+}
+---
+<div class="table-wrap">
+  <table>
+    <caption>{caption}</caption>
+    <thead>
+      <tr>
+        <th scope="col">Plan</th>
+        <th class="num" scope="col">Emails / month</th>
+        <th class="num" scope="col">Subscribers</th>
+        <th class="num" scope="col">Monthly</th>
+        <th class="num" scope="col">Yearly</th>
+      </tr>
+    </thead>
+    <tbody>
+      {MAILCHEAP.map((plan) => (
+        <tr>
+          <th scope="row">{plan.name}</th>
+          <td class="num" data-label="Emails / month">{count(plan.emails)}</td>
+          <td class="num" data-label="Subscribers">{count(plan.subs)}</td>
+          <td class="num" data-label="Monthly">{money(plan.monthly)}</td>
+          <td class="num" data-label="Yearly">{money(plan.yearly)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="fineprint">
+  Source: <a href={MAILCHEAP_SOURCE_URL} rel="noopener" target="_blank">mailcheap.ai/pricing</a>.
+  Checked {MAILCHEAP_CHECKED_LABEL}. Yearly billing is the published yearly charge, paid up front.
+</p>

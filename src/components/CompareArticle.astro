@@ -1,7 +1,7 @@
 ---
 import Calculator from "./Calculator.astro";
 import CostChart from "./CostChart.astro";
-import { DEFAULT_ISSUES, DEFAULT_SUBS, money, quote } from "../lib/pricing";
+import { DEFAULT_ISSUES, DEFAULT_SUBS, MAILCHEAP_CHECKED_LABEL, money, quote } from "../lib/pricing";
 import { FEE_MRR, SCENARIO_SUBS, scenarioCell } from "../lib/scenarios";
 import { PRICE_CHECKED_LABEL, mailcheapHref } from "../lib/site";
 import type { CompareDoc } from "../data/comparisons/types";
@@ -32,6 +32,11 @@ const cardB = {
 
 const feeName = (kind: "beehiiv" | "ghost") => (kind === "beehiiv" ? "beehiiv Lite or Pro" : "Ghost(Pro) Publisher");
 
+const checkedLabel =
+  doc.platformA === "MailCheap" || doc.platformB === "MailCheap"
+    ? `${PRICE_CHECKED_LABEL}. MailCheap prices checked ${MAILCHEAP_CHECKED_LABEL}`
+    : PRICE_CHECKED_LABEL;
+
 const chartRows = [rowA, rowB]
   .filter((row): row is NonNullable<typeof rowA> => Boolean(row && typeof row.monthly === "number"))
   .map((row) => ({
@@ -44,7 +49,7 @@ const chartRows = [rowA, rowB]
 <section id="short-answer">
   <h2>{doc.a} vs {doc.b}: the short answer</h2>
   <p>
-    Prices in the cards are for {DEFAULT_SUBS.toLocaleString("en-US")} subscribers and {DEFAULT_ISSUES} issue a week, month-to-month USD, checked {PRICE_CHECKED_LABEL}.
+    Prices in the cards are for {DEFAULT_SUBS.toLocaleString("en-US")} subscribers and {DEFAULT_ISSUES} issue a week, month-to-month USD, checked {checkedLabel}.
   </p>
   <div class="choice-grid">
     <article class="card choice-card">
@@ -75,7 +80,7 @@ const chartRows = [rowA, rowB]
   {doc.differencesIntro.map((html) => <p set:html={html} />)}
   <div class="table-wrap">
     <table>
-      <caption>Key differences between {doc.a} and {doc.b}, checked {PRICE_CHECKED_LABEL}</caption>
+      <caption>Key differences between {doc.a} and {doc.b}, checked {checkedLabel}</caption>
       <thead>
         <tr>
           <th scope="col">Topic</th>
@@ -110,7 +115,7 @@ const chartRows = [rowA, rowB]
   <div class="table-wrap">
     <table>
       <caption>
-        {doc.a} and {doc.b} at 1,000 to 25,000 subscribers, one issue a week, checked {PRICE_CHECKED_LABEL}. Monthly is the month-to-month list price. Annual is the effective monthly rate on yearly billing.
+        {doc.a} and {doc.b} at 1,000 to 25,000 subscribers, one issue a week, checked {checkedLabel}. Monthly is the month-to-month list price. Annual is the effective monthly rate on yearly billing.
       </caption>
       <thead>
         <tr>
@@ -143,8 +148,8 @@ const chartRows = [rowA, rowB]
   {chartRows.length > 0 && (
     <CostChart
       title={`${doc.a} vs ${doc.b} pricing at 4,000 subscribers`}
-      description={`Month-to-month list price for one issue a week. Checked ${PRICE_CHECKED_LABEL}. A missing bar means check current pricing for that list size.`}
-      caption={`Verified dollars only. Checked ${PRICE_CHECKED_LABEL}.`}
+      description={`Month-to-month list price for one issue a week. Checked ${checkedLabel}. A missing bar means check current pricing for that list size.`}
+      caption={`Verified dollars only. Checked ${checkedLabel}.`}
       rows={chartRows}
     />
   )}
@@ -156,7 +161,7 @@ const chartRows = [rowA, rowB]
   {doc.matrix.map((group) => (
     <div class="table-wrap">
       <table>
-        <caption>{group.name}, {doc.a} vs {doc.b}, checked {PRICE_CHECKED_LABEL}</caption>
+        <caption>{group.name}, {doc.a} vs {doc.b}, checked {checkedLabel}</caption>
         <thead>
           <tr>
             <th scope="col">Feature</th>
@@ -186,7 +191,7 @@ const chartRows = [rowA, rowB]
       <div class="table-wrap">
         <table>
           <caption>
-            Platform fee on subscription revenue, {feeName(section.fees)} vs Substack, checked {PRICE_CHECKED_LABEL}. Stripe is extra on both. The plan price is separate and follows the subscriber or member count, not this revenue.
+            Platform fee on subscription revenue, {feeName(section.fees)} vs Substack, checked {checkedLabel}. Stripe is extra on both. The plan price is separate and follows the subscriber or member count, not this revenue.
           </caption>
           <thead>
             <tr>

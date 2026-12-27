@@ -3,13 +3,13 @@ layout: ../../layouts/ArticleLayout.astro
 sectionName: "Reviews"
 sectionHref: "/reviews/"
 title: "MailCheap Review (2026): Plans, Pricing, Who It Fits"
-description: "MailCheap review for 2026: hosted plans from $19 a month, email caps, and who should use the product. An independent review, with an affiliate link."
+description: "MailCheap review for 2026: hosted plan prices, email caps, missing features, and who should use the product. Independent, with an affiliate link."
 kicker: Review
-lede: "MailCheap review: it charges for emails you send, with a subscriber ceiling on each plan. Hosted plans start at $19 a month. Use it for a scheduled newsletter that does not need a paywall, an ad network, or a referral program inside the tool."
+lede: "MailCheap review: it charges for emails you send, with a subscriber ceiling on each plan. Hosted plans start with Starter. Use it for a scheduled newsletter that does not need a paywall, an ad network, or a referral program inside the tool."
 crumb: "MailCheap review"
 affiliate: true
 datePublished: 2026-11-24
-dateModified: 2026-12-07
+dateModified: 2026-12-27
 toc:
   - id: recommendation
     label: Recommendation
@@ -24,7 +24,9 @@ toc:
   - id: faq
     label: FAQ
 related:
+  - mailcheap-pricing
   - mailcheap-vs-beehiiv
+  - mailcheap-vs-mailchimp
   - mailchimp-alternatives
   - how-we-test
   - how-to-start-a-newsletter
@@ -34,47 +36,52 @@ faqs:
   - q: Is there a score?
     a: "<p>No. A single number would hide that MailCheap fits a price-sensitive sender with a known cadence, and does not fit a paid newsletter or a recommendation business.</p>"
   - q: Is there a free plan?
-    a: "<p>There is no free hosted plan and no trial. Hosted plans start at $19 a month. MailCheap also offers a self-hosted version (see <a href=\"https://mailcheap.ai/self-hosted?via=analyst\" rel=\"sponsored nofollow noopener\" target=\"_blank\">mailcheap.ai/self-hosted</a>). Affiliate link. Running it yourself removes MailCheap’s invoice and leaves you with servers, DNS, and deliverability.</p>"
+    a: "<p>There is no free hosted plan and no trial. Hosted plans start with Starter. MailCheap also offers a self-hosted version (see <a href=\"https://mailcheap.ai/self-hosted?via=analyst\" rel=\"sponsored nofollow noopener\" target=\"_blank\">mailcheap.ai/self-hosted</a>). Affiliate link. Running it yourself removes MailCheap’s invoice and leaves you with servers, DNS, and deliverability.</p>"
   - q: What happens at the cap?
     a: "<p>MailCheap’s help says signups keep working and confirmation emails still go out. A campaign that needs more emails than you have left waits until you upgrade or the next month starts. Once the allowance is gone, welcome emails pause. Automation emails wait.</p>"
 ---
 
 import { mailcheapHref } from "../../lib/site";
+import {
+  MAILCHEAP_CHECKED_LABEL,
+  MAILCHEAP_HELP_URL,
+  MAILCHEAP_SOURCE_URL,
+  mailcheapCount,
+  mailcheapPlanByName,
+  money,
+} from "../../lib/pricing";
+
+export const starter = mailcheapPlanByName("Starter");
+export const growth = mailcheapPlanByName("Growth");
 import Shot from "../../components/Shot.astro";
+import MailcheapPlanTable from "../../components/MailcheapPlanTable.astro";
 
 <section class="verdict" id="recommendation">
   <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span> Recommendation</p>
   <h2>Use MailCheap for a regular send you can count. Pick another tool if the business is the paywall or the network.</h2>
   <p>We would use the hosted product for a weekly or twice-weekly letter whose money is made somewhere else: a job, a course, sponsorships you sell yourself, a site that already exists. We would not use it to launch a paid newsletter, to run an ad network, or to avoid paying anything at all.</p>
-  <p>That recommendation is from the pricing and help published pages on 7 December 2026. Where a behavior is described below, it is their documentation.</p>
+  <p>That recommendation is from the pricing and help published pages, checked {MAILCHEAP_CHECKED_LABEL}. Where a behavior is described below, it is their documentation.</p>
 </section>
 
 <Shot
   name="mailcheap-pricing"
-  alt="MailCheap pricing page with Starter selected at $19 a month for 20,000 emails and 10,000 subscribers."
-  caption="MailCheap’s pricing page on 25 November 2026. Every paid plan includes the same features. You choose a volume."
+  alt="MailCheap pricing page with the hosted plan calculator and monthly list prices."
+  caption={`MailCheap’s pricing page. Every paid plan includes the same features. You choose a volume. Checked ${MAILCHEAP_CHECKED_LABEL}.`}
 />
 
 ## What are the MailCheap plans?
 
-Checked against [MailCheap’s plans help](https://mailcheap.ai/help/plans?via=analyst) and the pricing page on 25 November 2026. A yearly plan costs ten times the monthly price.
+Checked against <a href={MAILCHEAP_HELP_URL} rel="noopener" target="_blank">MailCheap’s plans help</a> and the <a href={MAILCHEAP_SOURCE_URL} rel="noopener" target="_blank">pricing page</a> on {MAILCHEAP_CHECKED_LABEL}. A yearly plan costs ten times the monthly price. The full monthly and yearly table is on [MailCheap pricing](/pricing/mailcheap/).
 
-| Plan | Emails / month | Subscribers | Monthly |
-| --- | --- | --- | --- |
-| Starter | 20,000 | 10,000 | $19 |
-| Growth | 75,000 | 40,000 | $39 |
-| Pro | 200,000 | 100,000 | $79 |
-| Scale | 500,000 | 250,000 | $149 |
-| Max | 2,000,000 | 1,000,000 | $349 |
-| Ultra | 5,000,000 | 2,500,000 | $799 |
+<MailcheapPlanTable />
 
 Above Ultra, MailCheap says to contact them. You pay the plan price even if you send fewer emails. The saving versus subscriber pricing shows up when the other tool’s bucket is large and your send volume is not. Compare a real month in the [calculator](/#calculator).
 
-At 4,000 subscribers, one issue a week is about 17,300 emails, which fits Starter. A month with five weekly sends is 20,000 emails. That uses the whole Starter allowance before welcome emails and tests. If you send those, budget $39 for Growth.
+At 4,000 subscribers, one issue a week is about 17,300 emails, which fits {starter.name}. A month with five weekly sends is {mailcheapCount(starter.emails)} emails. That uses the whole {starter.name} allowance before welcome emails and tests. If you send those, budget {money(growth.monthly)} for {growth.name}.
 
 <p class="cta-row">
   <a class="btn btn-primary" href={mailcheapHref("/pricing")} rel="sponsored nofollow noopener" target="_blank">See MailCheap pricing</a>
-  <a class="btn btn-secondary" href="/compare/mailcheap-vs-beehiiv/">Compare with beehiiv</a>
+  <a class="btn btn-secondary" href="/pricing/mailcheap/">MailCheap pricing</a>
   <span class="btn-note">Affiliate link. We may earn a commission. The price you pay does not change.</span>
 </p>
 

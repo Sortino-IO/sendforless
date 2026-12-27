@@ -1,7 +1,20 @@
 import { mailcheapHref } from "../../lib/site";
+import {
+  MAILCHEAP_CHECKED_LABEL,
+  MAILCHEAP_YEARLY_MONTHS,
+  mailcheapCount,
+  mailcheapPlanByName,
+  money,
+} from "../../lib/pricing";
 import type { CompareDoc } from "./types";
 
 const mc = mailcheapHref("/pricing");
+const starter = mailcheapPlanByName("Starter");
+const growth = mailcheapPlanByName("Growth");
+const pro = mailcheapPlanByName("Pro");
+const scale = mailcheapPlanByName("Scale");
+const max = mailcheapPlanByName("Max");
+const ultra = mailcheapPlanByName("Ultra");
 
 export const mailcheapVsMailchimp: CompareDoc = {
   id: "mailcheap-vs-mailchimp",
@@ -12,29 +25,29 @@ export const mailcheapVsMailchimp: CompareDoc = {
   cheaperToggle: false,
   chooseA: "You send on a schedule, the email count fits a published plan, and you do not need a store, A/B tests, or a paywall.",
   chooseB: "The account runs a shop or long journeys, or you are still inside the free caps or the $13 and $20 starting prices.",
-  priceNoteA: "Starter, if about 17,300 emails fit in 20,000. Welcomes can move this to Growth.",
+  priceNoteA: `${starter.name}, if about 17,300 emails fit in ${mailcheapCount(starter.emails)}. Welcomes can move this to ${growth.name}.`,
   priceNoteB: "Above 500 contacts. Standard starts at $20 for up to 500 contacts.",
   linkA: { href: mc, label: "MailCheap pricing (affiliate)", affiliate: true },
   linkB: { href: "https://mailchimp.com/pricing/marketing/", label: "Mailchimp pricing" },
   differencesIntro: [
-    `MailCheap vs Mailchimp compares an email allowance with a contact tier. MailCheap Starter is $19 a month for 20,000 emails and 10,000 subscribers. Growth is $39 for 75,000 emails and 40,000 subscribers. Pro is $79 for 200,000 emails and 100,000 subscribers. Scale is $149, Max is $349, Ultra is $799. Yearly billing costs 10 months. Checked 7 December 2026 on the plans help and the pricing page. There is no hosted free plan.`,
+    `MailCheap vs Mailchimp compares an email allowance with a contact tier. MailCheap ${starter.name} is ${money(starter.monthly)} a month for ${mailcheapCount(starter.emails)} emails and ${mailcheapCount(starter.subs)} subscribers. ${growth.name} is ${money(growth.monthly)} for ${mailcheapCount(growth.emails)} emails and ${mailcheapCount(growth.subs)} subscribers. ${pro.name} is ${money(pro.monthly)} for ${mailcheapCount(pro.emails)} emails and ${mailcheapCount(pro.subs)} subscribers. ${scale.name} is ${money(scale.monthly)}, ${max.name} is ${money(max.monthly)}, ${ultra.name} is ${money(ultra.monthly)}. Yearly billing costs ${MAILCHEAP_YEARLY_MONTHS} months. Checked ${MAILCHEAP_CHECKED_LABEL} on the plans help and the pricing page. There is no hosted free plan. The full table is on <a href="/pricing/mailcheap/">MailCheap pricing</a>.`,
     `Mailchimp vs MailCheap at the published starting prices: Free is $0 up to 250 contacts and 500 sends. Essentials starts at $13 a month and Standard at $20, both for up to 500 contacts. Premium starts at $350. Above 500 contacts, check current pricing. Unsubscribed contacts count until you archive them. The limits are on <a href="/pricing/mailchimp/">Mailchimp pricing</a>.`,
   ],
   differences: [
     {
       topic: "Weekly letter at 4,000 people",
       favors: "MailCheap, on the number that is published",
-      why: "About 17,300 emails fits Starter at $19. A five-week month is 20,000 emails before welcomes, which uses all of Starter. At 4,000 contacts, check Mailchimp's current pricing.",
+      why: `About 17,300 emails fits ${starter.name} at ${money(starter.monthly)}. A five-week month is ${mailcheapCount(starter.emails)} emails before welcomes, which uses all of ${starter.name}. At 4,000 contacts, check Mailchimp's current pricing.`,
     },
     {
       topic: "Under 250 contacts",
       favors: "Mailchimp Free",
-      why: "Mailchimp can send at $0 inside 250 contacts and 500 sends. MailCheap starts at $19. Do not pay $19 to replace a free plan that fits.",
+      why: `Mailchimp can send at $0 inside 250 contacts and 500 sends. MailCheap starts at ${money(starter.monthly)}. Do not pay ${money(starter.monthly)} to replace a free plan that fits.`,
     },
     {
       topic: "At 500 contacts",
       favors: "Mailchimp, if Essentials is enough",
-      why: "Essentials is $13 and Standard is $20. Starter is $19. The Mailchimp plans include a different feature set, including short automations on Essentials.",
+      why: `Essentials is $13 and Standard is $20. ${starter.name} is ${money(starter.monthly)}. The Mailchimp plans include a different feature set, including short automations on Essentials.`,
     },
     {
       topic: "What the price buys",
@@ -48,22 +61,22 @@ export const mailcheapVsMailchimp: CompareDoc = {
     },
   ],
   pricingIntro: [
-    `A weekly estimate is subscribers × 4.33. At 10,000 people that is about 43,300 emails, which is Growth at $39 if welcomes still fit in 75,000. At 25,000 people it is about 108,300 emails, which is Pro at $79. Daily sending multiplies those counts by about seven and can jump a MailCheap plan without changing a Mailchimp contact tier. It can still blow a Mailchimp send multiple.`,
+    `A weekly estimate is subscribers × 4.33. At 10,000 people that is about 43,300 emails, which is ${growth.name} at ${money(growth.monthly)} if welcomes still fit in ${mailcheapCount(growth.emails)}. At 25,000 people it is about 108,300 emails, which is ${pro.name} at ${money(pro.monthly)}. Daily sending multiplies those counts by about seven and can jump a MailCheap plan without changing a Mailchimp contact tier. It can still blow a Mailchimp send multiple.`,
     `Links to MailCheap are affiliate links. The commission does not change the price and does not add A/B tests, paid subscriptions, or a store.`,
   ],
   featuresIntro: [
-    `MailCheap rows are from the plans table. Mailchimp rows are from the pricing page and About Mailchimp Pricing Plans. Checked 7 December 2026.`,
+    `MailCheap rows are from the plans table. Mailchimp rows are from the pricing page and About Mailchimp Pricing Plans. MailCheap prices checked ${MAILCHEAP_CHECKED_LABEL}.`,
   ],
   matrix: [
     {
       name: "Price and caps",
       rows: [
-        { feature: "Entry paid price", a: "Starter $19", b: "Essentials $13, up to 500 contacts" },
-        { feature: "Entry cap", a: "20,000 emails and 10,000 subscribers", b: "500 contacts and 5,000 sends at the Essentials starting price" },
-        { feature: "At 4,000, weekly", a: "$19 Starter, if emails fit", b: "Check current pricing" },
-        { feature: "At 10,000, weekly", a: "$39 Growth, about 43,300 emails", b: "Check current pricing" },
+        { feature: "Entry paid price", a: `${starter.name} ${money(starter.monthly)}`, b: "Essentials $13, up to 500 contacts" },
+        { feature: "Entry cap", a: `${mailcheapCount(starter.emails)} emails and ${mailcheapCount(starter.subs)} subscribers`, b: "500 contacts and 5,000 sends at the Essentials starting price" },
+        { feature: "At 4,000, weekly", a: `${money(starter.monthly)} ${starter.name}, if emails fit`, b: "Check current pricing" },
+        { feature: "At 10,000, weekly", a: `${money(growth.monthly)} ${growth.name}, about 43,300 emails`, b: "Check current pricing" },
         { feature: "Free plan", a: "No hosted free plan", b: "250 contacts and 500 sends" },
-        { feature: "Annual", a: "10 months for 12", b: "Sales, for Premium and large Standard plans" },
+        { feature: "Annual", a: `${MAILCHEAP_YEARLY_MONTHS} months for 12`, b: "Sales, for Premium and large Standard plans" },
       ],
     },
     {
@@ -82,13 +95,13 @@ export const mailcheapVsMailchimp: CompareDoc = {
       id: "equal",
       title: "Where Mailchimp is the better fit",
       paragraphs: [
-        `MailCheap is not the default. Under the Mailchimp free caps, Free is the lower price. At 500 contacts, Essentials at $13 can be less than Starter at $19 and it includes scheduling and a short automation. If the shop is connected, leaving for a $19 send throws away journeys a CSV cannot carry. Pay the Mailchimp tier you have actually read when those tools are the work.`,
+        `MailCheap is not the default. Under the Mailchimp free caps, Free is the lower price. At 500 contacts, Essentials at $13 can be less than ${starter.name} at ${money(starter.monthly)} and it includes scheduling and a short automation. If the shop is connected, leaving for a ${money(starter.monthly)} send throws away journeys a CSV cannot carry. Pay the Mailchimp tier you have actually read when those tools are the work.`,
       ],
     },
   ],
   prosA: {
     pros: [
-      "Published plans from $19 to $799, with email and subscriber caps written down.",
+      `Published plans from ${money(starter.monthly)} to ${money(ultra.monthly)}, with email and subscriber caps written down.`,
       "Unsubscribed people do not count toward the subscriber cap.",
       "The same features are on every plan. Volume is what changes.",
       "A weekly letter past a few thousand people often fits Starter or Growth.",
@@ -129,7 +142,7 @@ export const mailcheapVsMailchimp: CompareDoc = {
   faqs: [
     {
       q: "Is MailCheap cheaper than Mailchimp?",
-      a: "<p>At 4,000 weekly subscribers, Starter is $19. Mailchimp Essentials is $75 and Standard is $100. At 500 contacts, Essentials is $13 and Starter is $19, so Mailchimp has the lower published starting price. Under 250 contacts, Mailchimp Free is $0.</p>",
+      a: `<p>At 4,000 weekly subscribers, ${starter.name} is ${money(starter.monthly)}. Mailchimp Essentials is $75 and Standard is $100. At 500 contacts, Essentials is $13 and ${starter.name} is ${money(starter.monthly)}, so Mailchimp has the lower published starting price. Under 250 contacts, Mailchimp Free is $0.</p>`,
     },
     {
       q: "Are MailCheap links affiliate links?",
@@ -142,6 +155,7 @@ export const mailcheapVsMailchimp: CompareDoc = {
   ],
   related: [
     { href: "/reviews/mailcheap/", kicker: "Review", title: "MailCheap review" },
+    { href: "/pricing/mailcheap/", kicker: "Pricing", title: "MailCheap pricing" },
     { href: "/pricing/mailchimp/", kicker: "Pricing", title: "Mailchimp pricing" },
     { href: "/reviews/mailchimp/", kicker: "Review", title: "Mailchimp review" },
     { href: "/alternatives/mailchimp/", kicker: "Alternatives", title: "Mailchimp alternatives" },

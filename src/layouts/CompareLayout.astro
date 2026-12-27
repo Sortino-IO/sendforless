@@ -3,7 +3,7 @@ import BaseLayout from "./BaseLayout.astro";
 import HeroMark from "../components/HeroMark.astro";
 import CompareArticle from "../components/CompareArticle.astro";
 import { comparisons } from "../data/comparisons";
-import { PRICE_CHECKED_ISO, PRICE_CHECKED_LABEL, SITE_NAME, SITE_URL } from "../lib/site";
+import { formatIsoDate, PRICE_CHECKED_ISO, SITE_NAME, SITE_URL } from "../lib/site";
 
 interface Frontmatter {
   title: string;
@@ -125,7 +125,7 @@ const toc = [
           <p class="lede">{lede}</p>
           <p class="byline">
             <span>By sendforless</span>
-            <span>Updated <time datetime={dateModified}>{PRICE_CHECKED_LABEL}</time></span>
+            <span>Updated <time datetime={dateModified}>{formatIsoDate(dateModified)}</time></span>
             <span>Prices from official pages, month-to-month USD list rates</span>
           </p>
           <p class="how-compared">

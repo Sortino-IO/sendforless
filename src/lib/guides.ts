@@ -59,6 +59,13 @@ export const guides: Guide[] = [
     blurb: "Free limits, the $13 and $20 starting prices at 500 contacts, and why you should check current pricing on larger tiers.",
   },
   {
+    slug: "mailcheap-pricing",
+    href: "/pricing/mailcheap/",
+    kicker: "Pricing",
+    title: "MailCheap pricing",
+    blurb: "Hosted plans by email volume, monthly and yearly rates, and the subscriber ceiling on each plan.",
+  },
+  {
     slug: "ghost-pricing",
     href: "/pricing/ghost/",
     kicker: "Pricing",
@@ -265,6 +272,7 @@ export const hubGroups: { id: HubGroup; title: string; slugs: string[] }[] = [
       "flodesk-pricing",
       "mailerlite-pricing",
       "mailchimp-pricing",
+      "mailcheap-pricing",
       "ghost-pricing",
       "substack-pricing",
     ],

@@ -8,7 +8,8 @@
  * and does not rank the tool.
  *
  * Sources:
- * - MailCheap plans: https://mailcheap.ai/help/plans?via=analyst and https://mailcheap.ai/pricing?via=analyst
+ * - MailCheap plans: src/data/mailcheap-pricing.json, refreshed from
+ *   https://mailcheap.ai/pricing and https://mailcheap.ai/help/plans
  * - beehiiv tiers: https://www.beehiiv.com/pricing.md
  * - Ghost(Pro): https://ghost.org/js/pricing.min.js, loaded by https://ghost.org/pricing/
  * - MailerLite: https://www.mailerlite.com/pricing.md (file last updated 8 September 2026)
@@ -21,7 +22,8 @@
  *   Essentials, Standard, and Premium monthly list prices: the contact selector on
  *   https://mailchimp.com/pricing/marketing/ (the 15% first-12-months offer is not used)
  */
-import { mailcheapHref } from "./site";
+import mailcheapPricing from "../data/mailcheap-pricing.json";
+import { formatIsoDate, mailcheapHref } from "./site";
 
 export const WEEKS_PER_MONTH = 52 / 12;
 
@@ -31,14 +33,30 @@ export type Band = {
   yearlyMo?: number;
 };
 
-export const MAILCHEAP = [
-  { name: "Starter", emails: 20000, subs: 10000, monthly: 19 },
-  { name: "Growth", emails: 75000, subs: 40000, monthly: 39 },
-  { name: "Pro", emails: 200000, subs: 100000, monthly: 79 },
-  { name: "Scale", emails: 500000, subs: 250000, monthly: 149 },
-  { name: "Max", emails: 2000000, subs: 1000000, monthly: 349 },
-  { name: "Ultra", emails: 5000000, subs: 2500000, monthly: 799 },
-] as const;
+export type MailcheapPlan = {
+  name: string;
+  emails: number;
+  subs: number;
+  monthly: number;
+  yearly: number;
+};
+
+export const MAILCHEAP_SOURCE_URL = mailcheapPricing.sourceUrl;
+export const MAILCHEAP_HELP_URL = mailcheapPricing.helpUrl;
+export const MAILCHEAP_CHECKED_ISO = mailcheapPricing.checkedIso;
+export const MAILCHEAP_CHECKED_LABEL = formatIsoDate(mailcheapPricing.checkedIso);
+export const MAILCHEAP_YEARLY_MONTHS = mailcheapPricing.yearlyMonthsPaid;
+export const MAILCHEAP: MailcheapPlan[] = mailcheapPricing.plans;
+
+export function mailcheapPlanByName(name: string): MailcheapPlan {
+  const plan = MAILCHEAP.find((item) => item.name === name);
+  if (!plan) throw new Error(`Unknown MailCheap plan: ${name}`);
+  return plan;
+}
+
+export function mailcheapCount(n: number): string {
+  return n.toLocaleString("en-US");
+}
 
 export const BEEHIIV_LITE: Band[] = [
   { max: 1000, monthly: 59, yearlyMo: 49 },
@@ -299,8 +317,8 @@ export function quote(subs: number, issuesPerWeek: number): { emails: number; pe
     plan: mc ? mc.name : "Above Ultra",
     monthly: mc ? mc.monthly : null,
     note: mc
-      ? `${mc.name} includes ${mc.emails.toLocaleString("en-US")} emails a month for up to ${mc.subs.toLocaleString("en-US")} subscribers. The estimate for this cadence is ${emails.toLocaleString("en-US")} emails.${mcTight ? " That uses this plan's full email allowance, so price the next plan if you also send welcomes or tests." : ""} Yearly billing costs the price of 10 months. No free hosted plan.`
-      : "Over 5 million emails a month. MailCheap asks you to contact them.",
+      ? `${mc.name} includes ${mc.emails.toLocaleString("en-US")} emails a month for up to ${mc.subs.toLocaleString("en-US")} subscribers. The estimate for this cadence is ${emails.toLocaleString("en-US")} emails.${mcTight ? " That uses this plan's full email allowance, so price the next plan if you also send welcomes or tests." : ""} Yearly billing costs the price of ${MAILCHEAP_YEARLY_MONTHS} months. No free hosted plan.`
+      : `Over ${mailcheapCount(MAILCHEAP[MAILCHEAP.length - 1]?.emails ?? 0)} emails a month. MailCheap asks you to contact them.`,
     href: mailcheapHref("/pricing"),
     affiliate: true,
     available: Boolean(mc),

@@ -8,7 +8,8 @@
     "build": "node scripts/generate-og.mjs && astro build && node scripts/check-dist.mjs",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "node --experimental-strip-types --test scripts/head-scripts.test.mjs scripts/email-link.test.mjs"
+    "test": "node --experimental-strip-types --test scripts/head-scripts.test.mjs scripts/email-link.test.mjs scripts/mailcheap-pricing.test.mjs",
+    "prices:mailcheap": "node scripts/update-mailcheap-pricing.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.3.7",

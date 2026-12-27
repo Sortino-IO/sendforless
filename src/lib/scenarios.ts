@@ -98,7 +98,8 @@ export function scenarioCell(platform: string, subs: number): ScenarioCell {
   if (platform === "MailCheap") {
     const plan = mailcheapPlan(subs, emails);
     if (!plan) return { monthly: "Custom", annual: "Custom" };
-    return { monthly: `${money(plan.monthly)} ${plan.name}`, annual: `${money(tenMonths(plan.monthly))} ${plan.name}` };
+    const annualMo = Math.round((plan.yearly / 12) * 100) / 100;
+    return { monthly: `${money(plan.monthly)} ${plan.name}`, annual: `${money(annualMo)} ${plan.name}` };
   }
   return { monthly: "Check current pricing", annual: "Check current pricing" };
 }

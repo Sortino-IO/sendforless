@@ -27,7 +27,7 @@ Citation links to MailCheap help pages do not add the parameter.
 
 ## Prices
 
-List prices are documented in `src/lib/pricing.ts` and on [How we test](https://sendforless.com/how-we-test/). Mailchimp mid-tier amounts are placeholders. Kit Creator bands above the published $39 starting price are a slider capture and are labeled.
+List prices are documented in `src/lib/pricing.ts` and on [How we compare prices](https://sendforless.com/how-we-compare/). MailCheap hosted plans live in `src/data/mailcheap-pricing.json`. A daily GitHub Action fetches `https://mailcheap.ai/pricing` and `https://mailcheap.ai/help/plans`, validates the parsed plans, and commits the file only when the check passes. If the check fails, the last known values stay live and the Action opens an issue. Mailchimp mid-tier amounts are placeholders. Kit Creator bands above the published $39 starting price are a slider capture and are labeled.
 
 ## Editorial address
 

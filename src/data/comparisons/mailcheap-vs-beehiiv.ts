@@ -1,7 +1,21 @@
 import { mailcheapHref } from "../../lib/site";
+import {
+  MAILCHEAP_CHECKED_LABEL,
+  MAILCHEAP_YEARLY_MONTHS,
+  mailcheapCount,
+  mailcheapPlanByName,
+  money,
+} from "../../lib/pricing";
 import type { CompareDoc } from "./types";
 
 const mc = mailcheapHref("/pricing");
+const starter = mailcheapPlanByName("Starter");
+const growth = mailcheapPlanByName("Growth");
+const pro = mailcheapPlanByName("Pro");
+const scale = mailcheapPlanByName("Scale");
+const starterYearlyMo = Math.round((starter.yearly / 12) * 100) / 100;
+const growthYearlyMo = Math.round((growth.yearly / 12) * 100) / 100;
+const proYearlyMo = Math.round((pro.yearly / 12) * 100) / 100;
 
 export const mailcheapVsBeehiiv: CompareDoc = {
   id: "mailcheap-vs-beehiiv",
@@ -17,24 +31,24 @@ export const mailcheapVsBeehiiv: CompareDoc = {
   linkA: { href: mc, label: "MailCheap pricing (affiliate)", affiliate: true },
   linkB: { href: "https://www.beehiiv.com/pricing", label: "beehiiv pricing" },
   differencesIntro: [
-    `At 4,000 subscribers and one issue a week, MailCheap Starter is $19 a month and beehiiv Lite is $109 a month. Those are month-to-month list prices checked 7 December 2026. MailCheap's plans help and pricing page list Starter at 20,000 emails and 10,000 subscribers. The 4.33-week estimate is about 17,334 emails, which fits. If you also send welcome emails or tests, price Growth at $39.`,
+    `At 4,000 subscribers and one issue a week, MailCheap ${starter.name} is ${money(starter.monthly)} a month and beehiiv Lite is $109 a month. Those are month-to-month list prices. MailCheap prices checked ${MAILCHEAP_CHECKED_LABEL}. MailCheap's plans help and pricing page list ${starter.name} at ${mailcheapCount(starter.emails)} emails and ${mailcheapCount(starter.subs)} subscribers. The 4.33-week estimate is about 17,334 emails, which fits. If you also send welcome emails or tests, price ${growth.name} at ${money(growth.monthly)}. The plan table is on <a href="/pricing/mailcheap/">MailCheap pricing</a>.`,
     `beehiiv does not meter sends. Lite at the up-to-5,000 bucket is $109 a month or $1,140 a year ($95 a month). Free is $0 only through 2,500 subscribers, and it omits automations, paid subscriptions, and the ad network. Full beehiiv buckets are on <a href="/pricing/beehiiv/">beehiiv pricing</a>. The MailCheap write-up is the <a href="/reviews/mailcheap/">review</a>.`,
   ],
   differences: [
     {
       topic: "Weekly price at 4,000 subscribers",
       favors: "MailCheap, if the send fits Starter",
-      why: "Starter is $19. Lite is $109. Welcome emails and tests can move the send to Growth at $39.",
+      why: `${starter.name} is ${money(starter.monthly)}. Lite is $109. Welcome emails and tests can move the send to ${growth.name} at ${money(growth.monthly)}.`,
     },
     {
       topic: "Weekly price at 10,000 subscribers",
       favors: "MailCheap, on the published plans",
-      why: "About 43,334 emails fits Growth at $39 (75,000 emails, 40,000 subscribers). Lite is $139 a month, or $119 annual effective.",
+      why: `About 43,334 emails fits ${growth.name} at ${money(growth.monthly)} (${mailcheapCount(growth.emails)} emails, ${mailcheapCount(growth.subs)} subscribers). Lite is $139 a month, or $119 annual effective.`,
     },
     {
       topic: "Weekly price at 25,000 subscribers",
       favors: "MailCheap, on the published plans",
-      why: "About 108,334 emails fits Pro at $79 (200,000 emails). Lite is $199 a month. A daily send is a different email count and can jump a MailCheap plan. It does not change Lite.",
+      why: `About 108,334 emails fits ${pro.name} at ${money(pro.monthly)} (${mailcheapCount(pro.emails)} emails). Lite is $199 a month. A daily send is a different email count and can jump a MailCheap plan. It does not change Lite.`,
     },
     {
       topic: "Paid subscriptions",
@@ -48,22 +62,22 @@ export const mailcheapVsBeehiiv: CompareDoc = {
     },
   ],
   pricingIntro: [
-    `MailCheap yearly billing costs 10 months and keeps the same monthly email allowance. Starter is $190 a year, which is $15.83 a month if you spread it. Growth is $390 a year ($32.50). Pro is $790 a year ($65.83). You still get a monthly allowance, not a yearly pool. beehiiv annual prices are the totals in the pricing file divided by 12, paid up front. At 5,000 subscribers Lite annual is $1,140, paid up front.`,
-    `MailCheap picks the cheapest plan where both the email allowance and the subscriber cap fit. Welcome mail, tests, and automation mail count. beehiiv ignores send count and rounds the list up to the next bucket. 4,000 subscribers is the 5,000 price. At 4,000 subscribers, five weekly sends are 4,000 × 5 = 20,000 emails, before welcome emails and tests. That uses the whole Starter allowance, so price Growth at $39 if you also send those.`,
+    `MailCheap yearly billing costs ${MAILCHEAP_YEARLY_MONTHS} months and keeps the same monthly email allowance. ${starter.name} is ${money(starter.yearly)} a year, which is ${money(starterYearlyMo)} a month if you spread it. ${growth.name} is ${money(growth.yearly)} a year (${money(growthYearlyMo)}). ${pro.name} is ${money(pro.yearly)} a year (${money(proYearlyMo)}). You still get a monthly allowance, not a yearly pool. beehiiv annual prices are the totals in the pricing file divided by 12, paid up front. At 5,000 subscribers Lite annual is $1,140, paid up front.`,
+    `MailCheap picks the cheapest plan where both the email allowance and the subscriber cap fit. Welcome mail, tests, and automation mail count. beehiiv ignores send count and rounds the list up to the next bucket. 4,000 subscribers is the 5,000 price. At 4,000 subscribers, five weekly sends are 4,000 × 5 = ${mailcheapCount(starter.emails)} emails, before welcome emails and tests. That uses the whole ${starter.name} allowance, so price ${growth.name} at ${money(growth.monthly)} if you also send those.`,
     `Plans above the published tables: MailCheap asks you to talk to them past 5 million emails a month. beehiiv Enterprise is custom, and Lite stops at 100,000 subscribers. Pro continues through 250,000.`,
   ],
   featuresIntro: [
-    `MailCheap says every hosted plan includes the same features and the plan picks the volume. The rows below use the plans help, the sending and deliverability help, the MCP docs, the self-hosted page, and the November 2026 changelog notes for automations, segments, and themes. beehiiv rows use the pricing file. Checked 7 December 2026.`,
+    `MailCheap says every hosted plan includes the same features and the plan picks the volume. The rows below use the plans help, the sending and deliverability help, the MCP docs, the self-hosted page, and the November 2026 changelog notes for automations, segments, and themes. beehiiv rows use the pricing file. MailCheap prices checked ${MAILCHEAP_CHECKED_LABEL}.`,
   ],
   matrix: [
     {
       name: "Price and caps",
       rows: [
-        { feature: "At 1,000, weekly", a: "Starter $19", b: "Free $0. Lite $59 if you need paid tools" },
-        { feature: "At 5,000, weekly", a: "Growth $39", b: "Lite $109" },
-        { feature: "At 25,000, weekly", a: "Pro $79", b: "Lite $199" },
+        { feature: "At 1,000, weekly", a: `${starter.name} ${money(starter.monthly)}`, b: "Free $0. Lite $59 if you need paid tools" },
+        { feature: "At 5,000, weekly", a: `${growth.name} ${money(growth.monthly)}`, b: "Lite $109" },
+        { feature: "At 25,000, weekly", a: `${pro.name} ${money(pro.monthly)}`, b: "Lite $199" },
         { feature: "What you pay for", a: "Emails sent, plus a subscriber ceiling", b: "Subscriber bucket. Sends are unlimited" },
-        { feature: "Annual", a: "10 months' price", b: "Published yearly total divided by 12" },
+        { feature: "Annual", a: `${MAILCHEAP_YEARLY_MONTHS} months' price`, b: "Published yearly total divided by 12" },
       ],
     },
     {
@@ -124,13 +138,13 @@ export const mailcheapVsBeehiiv: CompareDoc = {
       paragraphs: [
         `Each MailCheap newsletter has a public site: a home page, a page per issue, and an author page. It is on for new newsletters and goes live after the first issue, at a mailcheap.ai host or on a subdomain you verify. Search engines get a sitemap. Themes cover fonts, colors, corners, and light or dark appearance. The changelog describes eight themes and separate light and dark colors. Buttons follow the theme. There is no beehiiv logo to remove, because beehiiv does not add one. The footer does print a postal address. Until you save yours, the help says emails print MailCheap's business address. Set the address before the first real send.`,
         `beehiiv includes a website on every plan. Removing beehiiv branding is Pro. Custom domains start on Lite. Free is one custom page. Lite is 10. Podcast downloads are capped. If the site is a publication with a paywall and ads, that is the beehiiv column. If the site is an archive of issues plus a signup form, MailCheap documents that on the paid plan.`,
-        `Self-hosting is mailcheap.ai/self-hosted. The page says the app is AGPL-3.0, you run it with your own Amazon SES or PostShiba account, and there is no plan cap and no MailCheap support. Their illustration is 10,000 readers and 4 issues a month at about $4 to $6 of SES, plus free tiers of the database, queue, and host, against Growth at $39 on the hosted product. That illustration is theirs, for that volume. It is not a quote for your server, and it does not include the time to keep the app updated. beehiiv's pricing file does not offer a matching self-host price. Hosted MailCheap and hosted beehiiv are the bills in the table above.`,
+        `Self-hosting is mailcheap.ai/self-hosted. The page says the app is AGPL-3.0, you run it with your own Amazon SES or PostShiba account, and there is no plan cap and no MailCheap support. Their illustration is 10,000 readers and 4 issues a month at about $4 to $6 of SES, plus free tiers of the database, queue, and host, against ${growth.name} at ${money(growth.monthly)} on the hosted product. That illustration is theirs, for that volume. It is not a quote for your server, and it does not include the time to keep the app updated. beehiiv's pricing file does not offer a matching self-host price. Hosted MailCheap and hosted beehiiv are the bills in the table above.`,
       ],
     },
   ],
   prosA: {
     pros: [
-      "Starter is $19 a month for 20,000 emails. Growth is $39. The feature set does not shrink on the cheaper plan.",
+      `${starter.name} is ${money(starter.monthly)} a month for ${mailcheapCount(starter.emails)} emails. ${growth.name} is ${money(growth.monthly)}. The feature set does not shrink on the cheaper plan.`,
       "Automations, segments, a website, the API, and MCP are on every paid plan.",
       "Unsubscribed, bounced, and unconfirmed contacts do not count toward the subscriber cap.",
       "Self-hosting is a documented option if you want to run the same app on your own email account.",
@@ -157,7 +171,7 @@ export const mailcheapVsBeehiiv: CompareDoc = {
     ],
   },
   who: [
-    `Choose MailCheap when the letter is a scheduled send, you can count the emails, and the missing pieces are acceptable. At 4,000 weekly subscribers, Starter is $19 and Lite is $109. At 10,000 weekly subscribers, Growth at $39 against Lite at $139 is the same kind of gap, and a daily send to 10,000 people is about 303,000 emails, which is Scale at $149, not Growth. Cadence picks the MailCheap plan. It does not pick the beehiiv tier.`,
+    `Choose MailCheap when the letter is a scheduled send, you can count the emails, and the missing pieces are acceptable. At 4,000 weekly subscribers, ${starter.name} is ${money(starter.monthly)} and Lite is $109. At 10,000 weekly subscribers, ${growth.name} at ${money(growth.monthly)} against Lite at $139 is the same kind of gap, and a daily send to 10,000 people is about 303,000 emails, which is ${scale.name} at ${money(scale.monthly)}, not ${growth.name}. Cadence picks the MailCheap plan. It does not pick the beehiiv tier.`,
     `Choose beehiiv when you use recommendations, and especially when you use ads or paid subscriptions. Lite's $109 is the price of those tools at 4,000 subscribers, not a fee for pressing send. Choose Pro when you need branding off, more than 10 automations, or more than 100,000 subscribers. Choose Free and stop comparing invoices if you are under 2,500 and the free feature list is enough.`,
     `Choose a third tool when neither frame fits. Substack is $0 until readers pay, then 10%. Kit Free is $0 for broadcasts under 10,000. Ghost Publisher is the themed membership site. Those are <a href="/compare/beehiiv-vs-substack/">beehiiv vs Substack</a>, <a href="/compare/beehiiv-vs-convertkit/">beehiiv vs Kit</a>, and <a href="/compare/ghost-vs-substack/">Ghost vs Substack</a>.`,
   ],
@@ -172,7 +186,7 @@ export const mailcheapVsBeehiiv: CompareDoc = {
   faqs: [
     {
       q: "Is MailCheap cheaper than beehiiv?",
-      a: "<p>For a weekly letter at 4,000 subscribers, Starter is $19 and Lite is $109, if the send fits 20,000 emails. beehiiv Free is $0 under 2,500 subscribers, which is less than either paid plan.</p>",
+      a: `<p>For a weekly letter at 4,000 subscribers, ${starter.name} is ${money(starter.monthly)} and Lite is $109, if the send fits ${mailcheapCount(starter.emails)} emails. beehiiv Free is $0 under 2,500 subscribers, which is less than either paid plan.</p>`,
     },
     {
       q: "Does MailCheap include automations and segments?",
@@ -207,6 +221,7 @@ export const mailcheapVsBeehiiv: CompareDoc = {
     { href: "/guides/newsletter-platforms/", kicker: "Guide", title: "Newsletter platforms" },
     { href: "/guides/email-marketing-cost/", kicker: "Guide", title: "How much does email marketing cost?" },
     { href: "/reviews/mailcheap/", kicker: "Review", title: "MailCheap review" },
+    { href: "/pricing/mailcheap/", kicker: "Pricing", title: "MailCheap pricing" },
     { href: "/pricing/beehiiv/", kicker: "Pricing", title: "beehiiv pricing" },
     { href: "/reviews/beehiiv/", kicker: "Review", title: "beehiiv review" },
     { href: "/alternatives/beehiiv/", kicker: "Alternatives", title: "beehiiv alternatives" },

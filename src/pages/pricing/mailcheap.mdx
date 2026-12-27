@@ -1,0 +1,202 @@
+---
+layout: ../../layouts/ArticleLayout.astro
+sectionName: "Pricing"
+sectionHref: "/pricing/"
+title: "MailCheap Pricing (2026): Plans, Cost, and Limits"
+description: "MailCheap pricing for 2026: Starter is $19 a month for 20,000 emails and 10,000 subscribers. See every plan, yearly rates, and who each plan fits."
+kicker: Pricing
+lede: "MailCheap pricing starts at $19 a month on Starter, for 20,000 emails and 10,000 subscribers. Yearly billing is $190. There is no free hosted plan and no free trial."
+crumb: "MailCheap pricing"
+affiliate: true
+datePublished: 2026-12-27
+dateModified: 2026-12-27
+toc:
+  - id: answer
+    label: The price
+  - id: mailcheap-plans-and-cost
+    label: Plans and cost
+  - id: monthly-and-yearly
+    label: Monthly and yearly
+  - id: what-counts-toward-the-caps
+    label: What counts
+  - id: mailcheap-free-plan-or-trial
+    label: Free plan or trial
+  - id: who-each-plan-fits
+    label: Who each plan fits
+  - id: faq
+    label: FAQ
+related:
+  - mailcheap-review
+  - mailcheap-vs-beehiiv
+  - mailcheap-vs-mailchimp
+  - email-marketing-cost
+  - how-we-test
+faqs:
+  - q: How much does MailCheap cost?
+    a: "<p>Hosted MailCheap plans are a monthly or yearly fee for an email allowance and a subscriber ceiling. The current list is in the table on this page. You pay the plan price even if you send fewer emails that month.</p>"
+  - q: Does MailCheap have a free plan or a free trial?
+    a: "<p>No. MailCheap's pricing FAQ says there is no free trial, and hosted plans start with Starter. If MailCheap cannot take a new newsletter on after review, it refunds the first payment. That is a review outcome, not a trial.</p>"
+  - q: What is the difference between monthly and yearly MailCheap billing?
+    a: "<p>Monthly billing charges the monthly list price each month. Yearly billing charges the published yearly total up front. Email limits still reset every month on a yearly plan. Unused emails do not roll over.</p>"
+  - q: What happens if I go over a MailCheap plan?
+    a: "<p>MailCheap's pricing FAQ says signups keep working and confirmation emails still go out. A send that needs more emails than you have left waits until you upgrade or the next month starts. Once the month's emails are used up, welcome emails pause too.</p>"
+---
+
+import { mailcheapHref } from "../../lib/site";
+import {
+  MAILCHEAP,
+  MAILCHEAP_CHECKED_LABEL,
+  MAILCHEAP_HELP_URL,
+  MAILCHEAP_SOURCE_URL,
+  MAILCHEAP_YEARLY_MONTHS,
+  mailcheapCount,
+  mailcheapPlan,
+  mailcheapPlanByName,
+  money,
+} from "../../lib/pricing";
+import Shot from "../../components/Shot.astro";
+import CostChart from "../../components/CostChart.astro";
+import MailcheapPlanTable from "../../components/MailcheapPlanTable.astro";
+
+export const starter = mailcheapPlanByName("Starter");
+export const growth = mailcheapPlanByName("Growth");
+export const pro = mailcheapPlanByName("Pro");
+export const scale = mailcheapPlanByName("Scale");
+export const weekly4k = mailcheapPlan(4000, Math.ceil(4000 * 1 * (52 / 12)));
+export const weekly10k = mailcheapPlan(10000, Math.ceil(10000 * 1 * (52 / 12)));
+export const weekly25k = mailcheapPlan(25000, Math.ceil(25000 * 1 * (52 / 12)));
+
+<section class="verdict" id="answer">
+  <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span> MailCheap pricing</p>
+  <h2>MailCheap cost is a plan price for emails sent, plus a subscriber ceiling.</h2>
+  <p>
+    Hosted plans start at <strong>{money(starter.monthly)} a month</strong> on {starter.name},
+    or <strong>{money(starter.yearly)} a year</strong>. {starter.name} includes {mailcheapCount(starter.emails)} emails
+    a month and up to {mailcheapCount(starter.subs)} subscribers. The same feature set is on every paid plan.
+    You choose a volume. There is no free hosted plan.
+  </p>
+  <p>
+    These figures come from <a href={MAILCHEAP_SOURCE_URL} rel="noopener" target="_blank">mailcheap.ai/pricing</a>
+    and the <a href={MAILCHEAP_HELP_URL} rel="noopener" target="_blank">plans help</a>.
+    Checked on {MAILCHEAP_CHECKED_LABEL}. If a number here and a number on MailCheap's page disagree, MailCheap's page is correct.
+  </p>
+</section>
+
+<MailcheapPlanTable />
+
+## MailCheap plans and cost
+
+MailCheap plans are six hosted tiers: Starter, Growth, Pro, Scale, Max, and Ultra. Each plan lists a monthly price, a yearly price, an email cap, and a subscriber cap. You need both caps to fit. A list that is under the subscriber ceiling still moves up if the month's emails do not fit.
+
+Above {mailcheapPlanByName("Ultra").name}, MailCheap asks you to contact them. That quote is not a list price.
+
+You pay the plan price even if you send fewer emails. The bill does not drop in a quiet month. Welcome emails, tests, and automation mail count toward the same allowance as issues.
+
+<CostChart
+  title="MailCheap monthly list prices"
+  description="Published monthly prices for each hosted MailCheap plan."
+  rowHeader="Plan"
+  caption={`Source: mailcheap.ai/pricing, checked ${MAILCHEAP_CHECKED_LABEL}. Yearly prices are in the table above.`}
+  rows={MAILCHEAP.map((plan) => ({
+    label: plan.name,
+    value: plan.monthly,
+    note: `${mailcheapCount(plan.emails)} emails`,
+  }))}
+/>
+
+<Shot
+  name="mailcheap-pricing"
+  alt="MailCheap pricing page with a plan calculator and monthly list prices."
+  caption={`MailCheap's pricing page. The live calculator is on that page. Checked ${MAILCHEAP_CHECKED_LABEL}.`}
+/>
+
+<p class="cta-row">
+  <a class="btn btn-primary" href={mailcheapHref("/pricing")} rel="sponsored nofollow noopener" target="_blank">See MailCheap pricing</a>
+  <a class="btn btn-secondary" href="/reviews/mailcheap/">Read the MailCheap review</a>
+  <span class="btn-note">Affiliate link. We may earn a commission. The price you pay does not change.</span>
+</p>
+
+## Monthly and yearly
+
+MailCheap pricing shows monthly and yearly as separate charges. Monthly billing is the monthly column. Yearly billing is the yearly column, paid up front.
+
+On the current official pages, a yearly plan costs {MAILCHEAP_YEARLY_MONTHS} months of the monthly price. {starter.name} is {money(starter.monthly)} a month, or {money(starter.yearly)} a year. {growth.name} is {money(growth.monthly)} a month, or {money(growth.yearly)} a year. Spread across 12 months, that yearly charge is lower than paying monthly. The email allowance is still a monthly cap. A yearly plan does not give you 12 months of emails in one pool.
+
+MailCheap's pricing page also says you can cancel anytime. The plan runs until the end of the month or year you paid for. Partial months and years are not refunded, according to the plans help.
+
+<div class="table-wrap">
+  <table>
+    <caption>MailCheap monthly and yearly list prices, checked {MAILCHEAP_CHECKED_LABEL}</caption>
+    <thead>
+      <tr>
+        <th scope="col">Plan</th>
+        <th class="num" scope="col">Monthly</th>
+        <th class="num" scope="col">Yearly</th>
+        <th class="num" scope="col">Yearly divided by 12</th>
+      </tr>
+    </thead>
+    <tbody>
+      {MAILCHEAP.map((plan) => (
+        <tr>
+          <th scope="row">{plan.name}</th>
+          <td class="num" data-label="Monthly">{money(plan.monthly)}</td>
+          <td class="num" data-label="Yearly">{money(plan.yearly)}</td>
+          <td class="num" data-label="Yearly divided by 12">{money(Math.round((plan.yearly / 12) * 100) / 100)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+The last column is the yearly charge divided by 12. It is not a monthly invoice. Use it only to compare with a monthly list price.
+
+## What counts toward the caps
+
+MailCheap's help says every email it sends for you counts: issues, automation emails, last-chance emails, tests, and welcome and confirmation emails. An issue to 1,000 people is 1,000 emails. The count resets each month on the day the plan started.
+
+Subscribers are active contacts who receive issues. Unconfirmed, dormant, unsubscribed, bounced, and complained contacts stay in the database and do not count toward the cap.
+
+A weekly estimate is subscribers × issues per week × 4.33. At 4,000 subscribers and one issue a week, that is about {mailcheapCount(Math.ceil(4000 * 1 * (52 / 12)))} emails.
+{weekly4k ? ` That fits ${weekly4k.name} at ${money(weekly4k.monthly)} a month if welcomes and tests still fit.` : " Check the plan table for that volume."}
+A month with five weekly sends to 4,000 people is {mailcheapCount(4000 * 5)} emails, before welcome emails and tests.
+{starter.emails === 4000 * 5 ? ` That uses the whole ${starter.name} allowance.` : ""}
+If you also send welcomes or tests, price the next plan.
+
+At 10,000 subscribers and one issue a week, the estimate is about {mailcheapCount(Math.ceil(10000 * 1 * (52 / 12)))} emails.
+{weekly10k ? ` That fits ${weekly10k.name} at ${money(weekly10k.monthly)} a month if the rest of the month still fits.` : ""}
+At 25,000 weekly subscribers, the estimate is about {mailcheapCount(Math.ceil(25000 * 1 * (52 / 12)))} emails.
+{weekly25k ? ` That fits ${weekly25k.name} at ${money(weekly25k.monthly)} a month.` : ""}
+
+The [calculator](/#calculator) applies the same email estimate to a list size you type.
+
+## MailCheap free plan or trial
+
+MailCheap does not sell a free hosted plan. The pricing FAQ says there is no free trial. Plans start at {money(starter.monthly)} a month, and you can cancel anytime.
+
+The plans help describes a narrower refund case. If MailCheap cannot take a new newsletter on, or a new account is blocked before the second issue and before renewal, a person reviews it and may cancel and refund the first payment. Read that on MailCheap's site before you treat it as a money-back guarantee.
+
+Without a plan, MailCheap says you can set up the newsletter, write drafts, and add a few contacts by hand. Sending, tests, imports, a custom domain, and turning automations on need a paid plan.
+
+MailCheap also documents a self-hosted version. That is your server and your email provider's bill. It is not a $0 hosted plan. The hosted prices on this page are the cloud plans.
+
+Kit is free for broadcasts up to 10,000 subscribers. beehiiv is free up to 2,500. Substack has no monthly platform fee. If one of those free plans already covers the send, MailCheap's first paid plan is an extra bill, not a saving.
+
+## Who each plan fits
+
+Every paid plan includes the same documented features: campaigns, scheduling, a newsletter site, forms, automations, segments, import and export, an API, and an MCP server. The plan changes the volume. It does not unlock a second product.
+
+**{starter.name}** fits a weekly letter that stays inside {mailcheapCount(starter.emails)} emails and {mailcheapCount(starter.subs)} subscribers, including welcomes and tests. It is a poor fit if you need a free plan, paid subscriptions, an ad network, or A/B tests.
+
+**{growth.name}** fits when the weekly send, or a five-week month, no longer fits {starter.name}. At 10,000 subscribers, one issue a week is about {mailcheapCount(Math.ceil(10000 * 1 * (52 / 12)))} emails.
+
+**{pro.name}** fits a larger weekly list, around 25,000 subscribers, when the email estimate still sits under {mailcheapCount(pro.emails)}.
+
+**{scale.name}**, **Max**, and **Ultra** fit higher send volume. A daily letter multiplies the email count and can jump a plan without changing the subscriber count.
+
+MailCheap is a fit when the job is a scheduled send you can count, and the missing pieces are acceptable. It is not a fit when the business is a paywall, a recommendation network, or a store. Those comparisons are [MailCheap vs beehiiv](/compare/mailcheap-vs-beehiiv/) and [MailCheap vs Mailchimp](/compare/mailcheap-vs-mailchimp/). Who the product fits is the [MailCheap review](/reviews/mailcheap/). Other vendors' plan pages are on the [pricing hub](/pricing/).
+
+<p class="cta-row">
+  <a class="btn btn-primary" href={mailcheapHref("/pricing")} rel="sponsored nofollow noopener" target="_blank">See MailCheap pricing</a>
+  <a class="btn btn-secondary" href="/compare/mailcheap-vs-beehiiv/">Compare with beehiiv</a>
+  <span class="btn-note">Affiliate link. We may earn a commission. This does not change the price you pay. sendforless is not MailCheap.</span>
+</p>

@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/ArticleLayout.astro
 title: "Newsletter Platform Pricing 2026: Plans by List Size"
-description: "Newsletter platform pricing for 2026 by list size: beehiiv, Kit, Ghost, Flodesk, MailerLite, Mailchimp, Substack, and MailCheap, from official pages."
+description: "Newsletter platform pricing for 2026 by list size: beehiiv, Kit, Ghost, Flodesk, MailerLite, Mailchimp, MailCheap, and Substack, from official pages."
 kicker: Pricing
 lede: "Newsletter platform pricing uses each vendor's list rate. If a list size is not published, check current pricing."
 crumb: Pricing
@@ -24,12 +24,16 @@ related:
   - flodesk-pricing
   - mailerlite-pricing
   - mailchimp-pricing
+  - mailcheap-pricing
   - ghost-pricing
   - substack-pricing
 faqs: []
 ---
 
 import CostChart from "../../components/CostChart.astro";
+import { mailcheapPlan } from "../../lib/pricing";
+
+export const mailcheapAt10k = mailcheapPlan(10000, Math.ceil(10000 * 1 * (52 / 12)));
 
 ## What does newsletter platform pricing include?
 
@@ -46,7 +50,7 @@ beehiiv, MailCheap, Ghost(Pro), MailerLite, Flodesk, Substackâ€™s 10% fee, Kitâ€
   rows={[
     { label: "Substack", value: 0, note: "No monthly fee" },
     { label: "Kit Free", value: 0, note: "At the 10,000 cap" },
-    { label: "MailCheap", value: 39, note: "Growth" },
+    { label: "MailCheap", value: mailcheapAt10k ? mailcheapAt10k.monthly : 0, note: mailcheapAt10k ? mailcheapAt10k.name : "Check pricing" },
     { label: "Flodesk", value: 46, note: "Email, monthly" },
     { label: "MailerLite", value: 89, note: "Comfort" },
     { label: "Ghost", value: 105, note: "Publisher" },
@@ -89,6 +93,12 @@ The [calculator](/#calculator) applies the same rules to a list size you type.
     <p>Free, the $13 and $20 starting prices at 500 contacts, then check current pricing.</p>
     <span class="arrow">Read the limits</span>
   </a>
+  <a class="card article-card" href="/pricing/mailcheap/">
+    <p class="kicker">Pricing</p>
+    <h3>MailCheap pricing</h3>
+    <p>Hosted plans by emails sent, with monthly and yearly rates from MailCheap's own pricing page.</p>
+    <span class="arrow">Read the plans</span>
+  </a>
   <a class="card article-card" href="/pricing/ghost/">
     <p class="kicker">Pricing</p>
     <h3>Ghost pricing</h3>
@@ -103,4 +113,4 @@ The [calculator](/#calculator) applies the same rules to a list size you type.
   </a>
 </div>
 
-If the question is whether a Lite bill is worth it next to MailCheap, the comparison is [MailCheap vs beehiiv](/compare/mailcheap-vs-beehiiv/). If the question is the 10% fee, it is [beehiiv vs Substack](/compare/beehiiv-vs-substack/). The cross-platform view is [how much email marketing costs](/guides/email-marketing-cost/) and [newsletter platforms](/guides/newsletter-platforms/).
+If the question is MailCheap's own plan table, open [MailCheap pricing](/pricing/mailcheap/). If the question is whether a Lite bill is worth it next to MailCheap, the comparison is [MailCheap vs beehiiv](/compare/mailcheap-vs-beehiiv/). If the question is the 10% fee, it is [beehiiv vs Substack](/compare/beehiiv-vs-substack/). The cross-platform view is [how much email marketing costs](/guides/email-marketing-cost/) and [newsletter platforms](/guides/newsletter-platforms/).
