@@ -69,17 +69,8 @@ export const weekly25k = mailcheapPlan(25000, Math.ceil(25000 * 1 * (52 / 12)));
 <section class="verdict" id="answer">
   <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span> MailCheap pricing</p>
   <h2>MailCheap cost is a plan price for emails sent, plus a subscriber ceiling.</h2>
-  <p>
-    Hosted plans start at <strong>{money(starter.monthly)} a month</strong> on {starter.name},
-    or <strong>{money(starter.yearly)} a year</strong>. {starter.name} includes {mailcheapCount(starter.emails)} emails
-    a month and up to {mailcheapCount(starter.subs)} subscribers. The same feature set is on every paid plan.
-    You choose a volume. There is no free hosted plan.
-  </p>
-  <p>
-    These figures come from <a href={MAILCHEAP_SOURCE_URL} rel="noopener" target="_blank">mailcheap.ai/pricing</a>
-    and the <a href={MAILCHEAP_HELP_URL} rel="noopener" target="_blank">plans help</a>.
-    Checked on {MAILCHEAP_CHECKED_LABEL}. If a number here and a number on MailCheap's page disagree, MailCheap's page is correct.
-  </p>
+  <p>Hosted plans start at <strong>{money(starter.monthly)} a month</strong> on {starter.name}, or <strong>{money(starter.yearly)} a year</strong>. {starter.name} includes {mailcheapCount(starter.emails)} emails a month and up to {mailcheapCount(starter.subs)} subscribers. The same feature set is on every paid plan. You choose a volume. There is no free hosted plan.</p>
+  <p>These figures come from <a href={MAILCHEAP_SOURCE_URL} rel="noopener" target="_blank">mailcheap.ai/pricing</a> and the <a href={MAILCHEAP_HELP_URL} rel="noopener" target="_blank">plans help</a>. Checked on {MAILCHEAP_CHECKED_LABEL}. If a number here and a number on MailCheap's page disagree, MailCheap's page is correct.</p>
 </section>
 
 <MailcheapPlanTable />
@@ -156,16 +147,9 @@ MailCheap's help says every email it sends for you counts: issues, automation em
 
 Subscribers are active contacts who receive issues. Unconfirmed, dormant, unsubscribed, bounced, and complained contacts stay in the database and do not count toward the cap.
 
-A weekly estimate is subscribers × issues per week × 4.33. At 4,000 subscribers and one issue a week, that is about {mailcheapCount(Math.ceil(4000 * 1 * (52 / 12)))} emails.
-{weekly4k ? ` That fits ${weekly4k.name} at ${money(weekly4k.monthly)} a month if welcomes and tests still fit.` : " Check the plan table for that volume."}
-A month with five weekly sends to 4,000 people is {mailcheapCount(4000 * 5)} emails, before welcome emails and tests.
-{starter.emails === 4000 * 5 ? ` That uses the whole ${starter.name} allowance.` : ""}
-If you also send welcomes or tests, price the next plan.
+A weekly estimate is subscribers × issues per week × 4.33. At 4,000 subscribers and one issue a week, that is about {mailcheapCount(Math.ceil(4000 * 1 * (52 / 12)))} emails.{weekly4k ? ` That fits ${weekly4k.name} at ${money(weekly4k.monthly)} a month if welcomes and tests still fit.` : " Check the plan table for that volume."} A month with five weekly sends to 4,000 people is {mailcheapCount(4000 * 5)} emails, before welcome emails and tests.{starter.emails === 4000 * 5 ? ` That uses the whole ${starter.name} allowance.` : ""} If you also send welcomes or tests, price the next plan.
 
-At 10,000 subscribers and one issue a week, the estimate is about {mailcheapCount(Math.ceil(10000 * 1 * (52 / 12)))} emails.
-{weekly10k ? ` That fits ${weekly10k.name} at ${money(weekly10k.monthly)} a month if the rest of the month still fits.` : ""}
-At 25,000 weekly subscribers, the estimate is about {mailcheapCount(Math.ceil(25000 * 1 * (52 / 12)))} emails.
-{weekly25k ? ` That fits ${weekly25k.name} at ${money(weekly25k.monthly)} a month.` : ""}
+At 10,000 subscribers and one issue a week, the estimate is about {mailcheapCount(Math.ceil(10000 * 1 * (52 / 12)))} emails.{weekly10k ? ` That fits ${weekly10k.name} at ${money(weekly10k.monthly)} a month if the rest of the month still fits.` : ""} At 25,000 weekly subscribers, the estimate is about {mailcheapCount(Math.ceil(25000 * 1 * (52 / 12)))} emails.{weekly25k ? ` That fits ${weekly25k.name} at ${money(weekly25k.monthly)} a month.` : ""}
 
 The [calculator](/#calculator) applies the same email estimate to a list size you type.
 
