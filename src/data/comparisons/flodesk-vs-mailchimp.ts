@@ -53,7 +53,7 @@ export const flodeskVsMailchimp: CompareDoc = {
     `The calculator above is these two plans only, at whatever list size you type. The table under it is locked to one issue a week so it still makes sense with JavaScript off. Flodesk does not meter that issue. Mailchimp does, at 10 or 12 times the contact limit depending on the plan.`,
   ],
   featuresIntro: [
-    `Flodesk rows come from flodesk.com/pricing and the unlimited-plans help article edited 19 November 2026. Mailchimp rows come from the pricing-plans help and the Essentials and Standard landers. Checked 7 December 2026.`,
+    `Flodesk rows come from flodesk.com/pricing and the unlimited-plans help article edited 19 November 2026. Mailchimp rows come from the pricing-plans help and the Essentials and Standard landers. Checked 28 December 2026.`,
   ],
   matrix: [
     {
@@ -175,7 +175,7 @@ export const flodeskVsMailchimp: CompareDoc = {
     },
     {
       q: "What is Flodesk's annual price?",
-      a: "<p>Email is $456 a year, shown as $38 a month. Everything is $948 a year, shown as $79 a month. Monthly billing stays $46 and $99. Checked 7 December 2026.</p>",
+      a: "<p>Email is $456 a year, shown as $38 a month. Everything is $948 a year, shown as $79 a month. Monthly billing stays $46 and $99. Checked 28 December 2026.</p>",
     },
     {
       q: "Do Flodesk templates work in Mailchimp?",
