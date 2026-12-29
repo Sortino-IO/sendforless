@@ -105,7 +105,7 @@ export const beehiivVsSubstack: CompareDoc = {
       id: "website",
       title: "Website, archive, and SEO",
       paragraphs: [
-        `beehiiv includes a website on every plan, with unlimited posts and a sitemap-style web presence described in the feature table. Custom domains, more than one custom page on the low end (Free is 1 custom page, Lite is 10, Pro is unlimited), and surveys start on Lite. Pro adds custom robots.txt and AI bot control. Podcast downloads are capped by plan: 5,000 a month on Free, 15,000 on Lite, 50,000 on Pro. A podcast-heavy publication can outgrow Free before the subscriber cap does.`,
+        `beehiiv includes a website on every plan, with unlimited posts and a sitemap-style web presence described in the feature table. Custom domains, more than one custom page on the low end (Free is 1 custom page, Lite is 10, Pro is unlimited), and surveys start on Lite. Pro adds custom robots.txt and AI bot control. Podcast downloads are capped by plan: 10,000 a month on Free, 30,000 on Lite, 100,000 on Pro. A podcast-heavy publication can outgrow Free before the subscriber cap does.`,
         `Substack includes the publication site and the archive in the $0 product. The custom domain is a $50 one-time charge, not a monthly tier. Posts can be exported. beehiiv lists data exports on every plan, including Free. The archive readers already have bookmarked will break if you change domains without redirects. Set the new domain, export, and keep the old site up until links you care about point at the new host.`,
         `Both products render public posts. If search traffic matters, look at your own analytics before you move, and do not assume a new domain inherits the old one.`,
       ],
@@ -177,7 +177,7 @@ export const beehiivVsSubstack: CompareDoc = {
     },
     {
       q: "What is beehiiv at 10,000 subscribers?",
-      a: "<p>Lite is $139 a month, or $119 a month billed annually ($1,428 a year). Pro is $239 a month, or $199 annual effective. Sends are unlimited. Checked 7 December 2026.</p>",
+      a: "<p>Lite is $139 a month, or $119 a month billed annually ($1,428 a year). Pro is $239 a month, or $199 annual effective. Sends are unlimited. Checked 28 December 2026.</p>",
     },
     {
       q: "Can I move paid subscribers from Substack to beehiiv?",
